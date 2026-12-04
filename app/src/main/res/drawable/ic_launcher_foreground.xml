@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Document Sheet -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,24 L63,24 L77,38 L77,84 C77,86.2 75.2,88 73,88 L35,88 C32.8,88 31,86.2 31,84 Z" />
+    <!-- Folded Corner -->
+    <path
+        android:fillColor="#FED7AA"
+        android:pathData="M63,24 L77,38 L63,38 Z" />
+    <!-- PDF Badge Band -->
+    <path
+        android:fillColor="#EA580C"
+        android:pathData="M26,48 L82,48 C83.7,48 85,49.3 85,51 L85,67 C85,68.7 83.7,70 82,70 L26,70 C24.3,70 23,68.7 23,67 L23,51 C23,49.3 24.3,48 26,48 Z" />
+    <!-- P -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M33,53 L40,53 C42.8,53 44.5,54.6 44.5,57.2 C44.5,59.8 42.8,61.4 40,61.4 L36.5,61.4 L36.5,65 L33,65 Z M36.5,55.8 L36.5,58.6 L39.5,58.6 C40.6,58.6 41.2,58 41.2,57.2 C41.2,56.4 40.6,55.8 39.5,55.8 Z" />
+    <!-- D -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M48,53 L54,53 C57.8,53 60.2,55.3 60.2,59 C60.2,62.7 57.8,65 54,65 L48,65 Z M51.5,55.8 L51.5,62.2 L53.8,62.2 C55.6,62.2 56.7,61 56.7,59 C56.7,57 55.6,55.8 53.8,55.8 Z" />
+    <!-- F -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M63.5,53 L74,53 L74,55.8 L67,55.8 L67,57.9 L73,57.9 L73,60.6 L67,60.6 L67,65 L63.5,65 Z" />
+    <!-- Bottom Lines -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M39,75 L69,75 L69,77.5 L39,77.5 Z M39,80.5 L59,80.5 L59,83 L39,83 Z" />
+</vector>
