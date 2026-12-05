@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF 转换器</string>
+
+    <!-- Header -->
+    <string name="header_title">Allpick PDF 转换器</string>
+    <string name="header_badge_offline" formatted="false">100% 离线</string>
+    <string name="header_subtitle">图片↔PDF · 合并 · 拆分 · 压缩·旋转（不上传服务器）</string>
+
+    <!-- Language Switcher -->
+    <string name="language_dialog_title">语言设置</string>
+    <string name="language_button_content_desc">切换语言</string>
+    <string name="btn_cancel">取消</string>
+
+    <!-- Mode Tabs -->
+    <string name="tab_img_to_pdf">图片→PDF</string>
+    <string name="tab_pdf_to_img">PDF→图片</string>
+    <string name="tab_merge">合并 PDF</string>
+    <string name="tab_split">拆分 PDF</string>
+    <string name="tab_optimize">压缩·旋转</string>
+
+    <!-- Mode Titles, Descriptions & Actions -->
+    <string name="mode_title_img_to_pdf">图片 → PDF 转换</string>
+    <string name="mode_desc_img_to_pdf">选择多张照片，调整顺序并保存为一个整洁的 PDF 文件。</string>
+    <string name="btn_pick_images">选择照片（多张）</string>
+    <string name="btn_convert_img_to_pdf">转换为 PDF</string>
+
+    <string name="mode_title_pdf_to_img">PDF → 图片 (JPG/PNG) 提取</string>
+    <string name="mode_desc_pdf_to_img">将 PDF 的指定页面转换为高清图片并保存到相册。</string>
+    <string name="btn_pick_pdf">选择 PDF 文件</string>
+    <string name="btn_convert_pdf_to_img">提取为图片</string>
+
+    <string name="mode_title_merge">合并 PDF</string>
+    <string name="mode_desc_merge">按您喜欢的顺序将多个 PDF 文件无损合并为一个 PDF。</string>
+    <string name="btn_pick_pdfs_multi">添加 PDF（2 个及以上）</string>
+    <string name="btn_convert_merge">合并为一个 PDF</string>
+
+    <string name="mode_title_split">拆分 PDF（提取页面）</string>
+    <string name="mode_desc_split">仅选择所需页码或范围（如：1-3, 5），另存为新的 PDF。</string>
+    <string name="btn_convert_split">提取所选页面</string>
+
+    <string name="mode_title_optimize">PDF 压缩与页面旋转</string>
+    <string name="mode_desc_optimize">缩小 PDF 体积以便发送邮件或提交，或将页面旋转 90°/180°/270°。</string>
+    <string name="btn_convert_optimize">应用优化</string>
+
+    <!-- File List -->
+    <string name="btn_clear">清空</string>
+    <string name="selected_files_empty">未选择文件</string>
+    <string name="selected_files_summary">已选择 %1$d 个文件（%2$s）</string>
+    <string name="file_pages_suffix">%1$d 页</string>
+
+    <!-- Options -->
+    <string name="label_page_size_option">页面尺寸选项</string>
+    <string name="radio_page_a4">适应 A4</string>
+    <string name="radio_page_original">原图比例</string>
+
+    <string name="label_output_image_format">输出图片格式</string>
+    <string name="radio_format_jpg">JPG（体积小）</string>
+    <string name="radio_format_png">PNG（无损）</string>
+    <string name="hint_pdf_to_img_range">页码范围（留空表示全部，如：1-3, 5）</string>
+
+    <string name="label_split_range">要提取的页码范围</string>
+    <string name="hint_split_range">例如：1-3, 5, 8-10（留空则仅提取第 1 页）</string>
+
+    <string name="label_compress_level">压缩级别</string>
+    <string name="radio_compress_standard">标准压缩（推荐 · 兼顾画质与体积）</string>
+    <string name="radio_compress_strong">强力压缩（适合邮件和上传的最小体积）</string>
+    <string name="radio_compress_none">不压缩（仅应用无损页面旋转）</string>
+    <string name="label_rotate_clockwise">页面旋转（顺时针）</string>
+
+    <!-- Progress & Result -->
+    <string name="status_processing">处理中...</string>
+    <string name="status_preparing">正在准备任务...</string>
+    <string name="result_title_default">转换完成！</string>
+    <string name="btn_open_file">打开文件</string>
+    <string name="btn_share">分享</string>
+
+    <!-- History & Footer -->
+    <string name="section_recent_history">最近转换记录</string>
+    <string name="empty_history">暂无转换记录。请在上方选择文件开始使用。</string>
+    <string name="btn_open_short">打开</string>
+    <string name="footer_web_tools">打开 Allpick 网页版 PDF 工具 (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">🔒 100% 本地处理 · 不上传服务器  |  隐私政策</string>
+
+    <!-- Toasts & Share -->
+    <string name="toast_select_file_first">请先选择要转换的文件。</string>
+    <string name="toast_merge_need_two">合并 PDF 至少需要选择 2 个文件。</string>
+    <string name="toast_conversion_error">转换过程中发生错误。</string>
+    <string name="toast_no_viewer_app">未找到可打开此文件的应用。</string>
+    <string name="share_chooser_title">分享转换结果</string>
+    <string name="toast_no_share_app">未找到可用于分享的应用。</string>
+
+    <!-- PDF Engine Progress, Errors & Summaries -->
+    <string name="err_select_images">请选择要转换的图片。</string>
+    <string name="progress_processing_image">正在处理图片 (%1$d/%2$d)...</string>
+    <string name="err_cannot_read_image">无法读取第 %1$d 张图片。</string>
+    <string name="progress_saving_pdf">正在保存 PDF...</string>
+    <string name="progress_done">完成！</string>
+    <string name="result_img_to_pdf_title">%1$d 张图片 → PDF 转换完成！</string>
+
+    <string name="err_pdf_no_valid_pages">此 PDF 没有有效页面。</string>
+    <string name="err_invalid_page_range">请检查页码范围（1~%1$d）。</string>
+    <string name="progress_rendering_page">正在渲染第 %1$d 页 (%2$d/%3$d)...</string>
+    <string name="result_pdf_to_img_title">PDF %1$d 页 → %2$s 保存完成！</string>
+    <string name="result_pdf_to_img_detail">已将 %1$d 张图片保存到相册 Pictures/AllpickPDF 文件夹。</string>
+
+    <string name="err_merge_select_two">请选择至少 2 个要合并的 PDF 文件。</string>
+    <string name="progress_merging_pdf">正在合并 PDF (%1$d/%2$d)...</string>
+    <string name="err_cannot_open_pdf_index">无法打开第 %1$d 个 PDF 文件。</string>
+    <string name="progress_saving_merged_pdf">正在保存合并后的 PDF...</string>
+    <string name="result_merge_title">已合并 %1$d 个 PDF（共 %2$d 页）！</string>
+
+    <string name="progress_analyzing_pdf">正在分析 PDF...</string>
+    <string name="err_cannot_open_pdf">无法打开 PDF 文件。</string>
+    <string name="err_pdf_empty">此 PDF 没有任何页面。</string>
+    <string name="err_split_range">请检查要提取的页码范围（1~%1$d）。</string>
+    <string name="progress_extracting_page">正在提取第 %1$d 页...</string>
+    <string name="progress_saving_split_pdf">正在保存拆分后的 PDF...</string>
+    <string name="result_split_title">已提取 %1$d 页！</string>
+
+    <string name="progress_rotating_lossless">正在应用无损旋转...</string>
+    <string name="progress_compressing_page">正在压缩页面 (%1$d/%2$d)...</string>
+    <string name="progress_saving_compressed_pdf">正在保存压缩后的 PDF...</string>
+    <string name="result_size_saved_suffix">节省 %1$d%%</string>
+    <string name="result_optimize_title">PDF 优化完成（%1$d 页）！</string>
+    <string name="err_cannot_read_selected_pdf">无法读取所选 PDF 文件。</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Allpick 更多免费应用</string>
+    <string name="cross_promo_subtitle">直接在 Google Play 下载</string>
+    <string name="cross_promo_cta">前往 Google Play →</string>
+</resources>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF कन्वर्टर</string>
+
+    <!-- Header -->
+    <string name="header_title">Allpick PDF कन्वर्टर</string>
+    <string name="header_badge_offline" formatted="false">100% ऑफ़लाइन</string>
+    <string name="header_subtitle">इमेज↔PDF · मर्ज · स्प्लिट · कंप्रेस व रोटेट (कोई सर्वर अपलोड नहीं)</string>
+
+    <!-- Language Switcher -->
+    <string name="language_dialog_title">भाषा चुनें</string>
+    <string name="language_button_content_desc">भाषा बदलें</string>
+    <string name="btn_cancel">रद्द करें</string>
+
+    <!-- Mode Tabs -->
+    <string name="tab_img_to_pdf">इमेज→PDF</string>
+    <string name="tab_pdf_to_img">PDF→इमेज</string>
+    <string name="tab_merge">PDF मर्ज</string>
+    <string name="tab_split">PDF स्प्लिट</string>
+    <string name="tab_optimize">कंप्रेस·रोटेट</string>
+
+    <!-- Mode Titles, Descriptions & Actions -->
+    <string name="mode_title_img_to_pdf">इमेज → PDF कन्वर्टर</string>
+    <string name="mode_desc_img_to_pdf">कई फ़ोटो चुनें, उनका क्रम सेट करें और एक साफ़ PDF के रूप में सहेजें।</string>
+    <string name="btn_pick_images">फ़ोटो चुनें (एक से अधिक)</string>
+    <string name="btn_convert_img_to_pdf">PDF में बदलें</string>
+
+    <string name="mode_title_pdf_to_img">PDF → इमेज (JPG/PNG) निकालें</string>
+    <string name="mode_desc_pdf_to_img">PDF के चुने हुए पेजों को उच्च-गुणवत्ता वाली इमेज में बदलकर गैलरी में सहेजें।</string>
+    <string name="btn_pick_pdf">PDF फ़ाइल चुनें</string>
+    <string name="btn_convert_pdf_to_img">इमेज के रूप में निकालें</string>
+
+    <string name="mode_title_merge">PDF मर्ज करें</string>
+    <string name="mode_desc_merge">कई PDF फ़ाइलों को अपने पसंदीदा क्रम में बिना गुणवत्ता खोए एक PDF में जोड़ें।</string>
+    <string name="btn_pick_pdfs_multi">PDF जोड़ें (2 या अधिक)</string>
+    <string name="btn_convert_merge">एक PDF में मर्ज करें</string>
+
+    <string name="mode_title_split">PDF स्प्लिट (पेज निकालें)</string>
+    <string name="mode_desc_split">केवल आवश्यक पेज नंबर या रेंज (जैसे: 1-3, 5) चुनकर नए PDF में सहेजें।</string>
+    <string name="btn_convert_split">चुने हुए पेज निकालें</string>
+
+    <string name="mode_title_optimize">PDF कंप्रेस व पेज रोटेट</string>
+    <string name="mode_desc_optimize">ईमेल या सबमिशन के लिए PDF का आकार कम करें, या पेजों को 90°/180°/270° घुमाएँ।</string>
+    <string name="btn_convert_optimize">ऑप्टिमाइज़ेशन लागू करें</string>
+
+    <!-- File List -->
+    <string name="btn_clear">साफ़ करें</string>
+    <string name="selected_files_empty">कोई फ़ाइल नहीं चुनी गई</string>
+    <string name="selected_files_summary">%1$d फ़ाइल चुनी गई (%2$s)</string>
+    <string name="file_pages_suffix">%1$d पेज</string>
+
+    <!-- Options -->
+    <string name="label_page_size_option">पेज आकार विकल्प</string>
+    <string name="radio_page_a4">A4 में फ़िट करें</string>
+    <string name="radio_page_original">मूल अनुपात</string>
+
+    <string name="label_output_image_format">आउटपुट इमेज फ़ॉर्मेट</string>
+    <string name="radio_format_jpg">JPG (हल्का)</string>
+    <string name="radio_format_png">PNG (लॉसलेस)</string>
+    <string name="hint_pdf_to_img_range">पेज रेंज (सभी के लिए खाली छोड़ें, जैसे: 1-3, 5)</string>
+
+    <string name="label_split_range">निकालने के लिए पेज रेंज</string>
+    <string name="hint_split_range">जैसे: 1-3, 5, 8-10 (खाली छोड़ने पर केवल पेज 1)</string>
+
+    <string name="label_compress_level">कम्प्रेशन स्तर</string>
+    <string name="radio_compress_standard">स्टैंडर्ड (अनुशंसित · गुणवत्ता व आकार का संतुलन)</string>
+    <string name="radio_compress_strong">मज़बूत (ईमेल व अपलोड के लिए न्यूनतम आकार)</string>
+    <string name="radio_compress_none">कोई कम्प्रेशन नहीं (केवल लॉसलेस पेज रोटेशन)</string>
+    <string name="label_rotate_clockwise">पेज रोटेशन (घड़ी की दिशा में)</string>
+
+    <!-- Progress & Result -->
+    <string name="status_processing">प्रोसेस हो रहा है...</string>
+    <string name="status_preparing">कार्य तैयार किया जा रहा है...</string>
+    <string name="result_title_default">रूपांतरण पूर्ण!</string>
+    <string name="btn_open_file">फ़ाइल खोलें</string>
+    <string name="btn_share">शेयर करें</string>
+
+    <!-- History & Footer -->
+    <string name="section_recent_history">हाल के रूपांतरण</string>
+    <string name="empty_history">अभी तक कोई रूपांतरण इतिहास नहीं है। शुरू करने के लिए ऊपर फ़ाइलें चुनें।</string>
+    <string name="btn_open_short">खोलें</string>
+    <string name="footer_web_tools">Allpick वेब PDF टूल खोलें (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">🔒 100% डिवाइस पर प्रोसेसिंग · कोई सर्वर अपलोड नहीं  |  गोपनीयता नीति</string>
+
+    <!-- Toasts & Share -->
+    <string name="toast_select_file_first">कृपया पहले बदलने के लिए फ़ाइलें चुनें।</string>
+    <string name="toast_merge_need_two">मर्ज करने के लिए कम से कम 2 PDF फ़ाइलें चुनें।</string>
+    <string name="toast_conversion_error">रूपांतरण के दौरान एक त्रुटि हुई।</string>
+    <string name="toast_no_viewer_app">इस फ़ाइल को खोलने के लिए कोई ऐप नहीं मिला।</string>
+    <string name="share_chooser_title">रूपांतरण परिणाम शेयर करें</string>
+    <string name="toast_no_share_app">शेयर करने के लिए कोई ऐप नहीं मिला।</string>
+
+    <!-- PDF Engine Progress, Errors & Summaries -->
+    <string name="err_select_images">कृपया बदलने के लिए इमेज चुनें।</string>
+    <string name="progress_processing_image">इमेज प्रोसेस हो रही है (%1$d/%2$d)...</string>
+    <string name="err_cannot_read_image">इमेज #%1$d पढ़ी नहीं जा सकी।</string>
+    <string name="progress_saving_pdf">PDF सहेजा जा रहा है...</string>
+    <string name="progress_done">पूर्ण!</string>
+    <string name="result_img_to_pdf_title">%1$d इमेज → PDF रूपांतरण पूर्ण!</string>
+
+    <string name="err_pdf_no_valid_pages">इस PDF में कोई मान्य पेज नहीं है।</string>
+    <string name="err_invalid_page_range">कृपया पेज रेंज जाँचें (1–%1$d)।</string>
+    <string name="progress_rendering_page">पेज %1$d रेंडर हो रहा है (%2$d/%3$d)...</string>
+    <string name="result_pdf_to_img_title">PDF %1$d पेज → %2$s सहेजा गया!</string>
+    <string name="result_pdf_to_img_detail">गैलरी के Pictures/AllpickPDF फ़ोल्डर में %1$d इमेज सहेजी गईं।</string>
+
+    <string name="err_merge_select_two">कृपया मर्ज करने के लिए कम से कम 2 PDF फ़ाइलें चुनें।</string>
+    <string name="progress_merging_pdf">PDF मर्ज हो रहा है (%1$d/%2$d)...</string>
+    <string name="err_cannot_open_pdf_index">PDF फ़ाइल #%1$d खोली नहीं जा सकी।</string>
+    <string name="progress_saving_merged_pdf">मर्ज किया गया PDF सहेजा जा रहा है...</string>
+    <string name="result_merge_title">%1$d PDF मर्ज पूर्ण (कुल %2$d पेज)!</string>
+
+    <string name="progress_analyzing_pdf">PDF का विश्लेषण हो रहा है...</string>
+    <string name="err_cannot_open_pdf">PDF फ़ाइल खोली नहीं जा सकी।</string>
+    <string name="err_pdf_empty">इस PDF में कोई पेज नहीं है।</string>
+    <string name="err_split_range">कृपया निकालने के लिए पेज रेंज जाँचें (1–%1$d)।</string>
+    <string name="progress_extracting_page">पेज %1$d निकाला जा रहा है...</string>
+    <string name="progress_saving_split_pdf">स्प्लिट किया गया PDF सहेजा जा रहा है...</string>
+    <string name="result_split_title">%1$d पेज निकाले गए!</string>
+
+    <string name="progress_rotating_lossless">लॉसलेस रोटेशन लागू हो रहा है...</string>
+    <string name="progress_compressing_page">पेज कंप्रेस हो रहा है (%1$d/%2$d)...</string>
+    <string name="progress_saving_compressed_pdf">कंप्रेस्ड PDF सहेजा जा रहा है...</string>
+    <string name="result_size_saved_suffix">%1$d%% बचत</string>
+    <string name="result_optimize_title">PDF ऑप्टिमाइज़ेशन पूर्ण (%1$d पेज)!</string>
+    <string name="err_cannot_read_selected_pdf">चयनित PDF फ़ाइल पढ़ी नहीं जा सकी।</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Allpick के अन्य मुफ़्त ऐप्स</string>
+    <string name="cross_promo_subtitle">Google Play से सीधे डाउनलोड करें</string>
+    <string name="cross_promo_cta">Google Play से लें →</string>
+</resources>

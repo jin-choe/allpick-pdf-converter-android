@@ -1,9 +1,17 @@
 package org.allpick.pdfconverter
 
+import android.content.Context
 import android.content.res.Configuration
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.graphics.Insets
+import androidx.core.os.LocaleListCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.test.core.app.ApplicationProvider
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import org.junit.Assert.assertEquals
@@ -15,6 +23,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = AllpickPdfApp::class, qualifiers = "w360dp-h800dp-xhdpi")
@@ -22,12 +31,17 @@ class PdfConverterRuntimeTest {
 
     @Test
     fun mainActivity_bootsAndSwitchesAllModesCleanly() {
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
         val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
         val activity = controller.get()
         assertNotNull(activity)
 
+        val btnLang = activity.findViewById<TextView>(R.id.btnLanguage)
+        assertNotNull(btnLang)
+        assertTrue(btnLang.text.toString().startsWith("🌐 "))
+
         val title = activity.findViewById<TextView>(R.id.tvModeTitle)
-        assertTrue(title.text.toString().contains("이미지"))
+        assertEquals(activity.getString(R.string.mode_title_img_to_pdf), title.text.toString())
 
         activity.switchMode(ConverterMode.PDF_TO_IMAGE, clearList = true)
         assertEquals(View.VISIBLE, activity.findViewById<LinearLayout>(R.id.panelPdfToImgOptions).visibility)
@@ -39,7 +53,7 @@ class PdfConverterRuntimeTest {
         assertEquals(View.VISIBLE, activity.findViewById<LinearLayout>(R.id.panelOptimizeOptions).visibility)
 
         activity.switchMode(ConverterMode.MERGE_PDF, clearList = true)
-        assertTrue(title.text.toString().contains("합치기"))
+        assertEquals(activity.getString(R.string.mode_title_merge), title.text.toString())
     }
 
     @Test
@@ -55,6 +69,110 @@ class PdfConverterRuntimeTest {
         )
         root.layout(0, 0, root.measuredWidth, root.measuredHeight)
         assertTrue(root.measuredHeight > 0)
+    }
+
+    @Test
+    fun allFiveLocales_loadCleanlyWithValidFormattedStrings() {
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+        val base = ApplicationProvider.getApplicationContext<Context>()
+        val expectedAppNames = mapOf(
+            "en" to "PDF Converter",
+            "ko" to "PDF 변환기",
+            "zh" to "PDF 转换器",
+            "ja" to "PDF変換",
+            "hi" to "PDF कन्वर्टर"
+        )
+        val expectedButtonLabels = mapOf(
+            "en" to "🌐 EN",
+            "ko" to "🌐 KO",
+            "zh" to "🌐 中文",
+            "ja" to "🌐 日本語",
+            "hi" to "🌐 हिन्दी"
+        )
+
+        expectedAppNames.forEach { (tag, expectedName) ->
+            val cfg = Configuration(base.resources.configuration).apply {
+                setLocale(Locale.forLanguageTag(tag))
+            }
+            val localized = base.createConfigurationContext(cfg)
+
+            assertEquals("app_name mismatch for $tag", expectedName, localized.getString(R.string.app_name))
+            assertEquals("button label mismatch for $tag", expectedButtonLabels[tag], LocaleHelper.formatButtonLabel(localized))
+            assertTrue(localized.getString(R.string.header_title).isNotBlank())
+            assertTrue(localized.getString(R.string.language_dialog_title).isNotBlank())
+            assertTrue(localized.getString(R.string.cross_promo_title).isNotBlank())
+
+            // Verify positional format specifiers across every locale
+            assertTrue(localized.getString(R.string.selected_files_summary, 3, "1.2 MB").contains("3"))
+            assertTrue(localized.getString(R.string.file_pages_suffix, 5).contains("5"))
+            assertTrue(localized.getString(R.string.progress_processing_image, 1, 4).contains("1/4"))
+            assertTrue(localized.getString(R.string.progress_rendering_page, 2, 1, 3).contains("1/3"))
+            assertTrue(localized.getString(R.string.result_pdf_to_img_title, 4, "PNG").contains("PNG"))
+            assertTrue(localized.getString(R.string.result_merge_title, 2, 10).contains("10"))
+            assertTrue(localized.getString(R.string.result_size_saved_suffix, 42).contains("42%"))
+        }
+    }
+
+    @Test
+    fun mainActivity_launchesCleanlyAcrossAppliedAppLocales() {
+        val tags = listOf("en", "ko", "zh", "ja", "hi")
+        val hostController = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            tags.forEach { tag ->
+                LocaleHelper.applyLanguage(tag)
+                val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+                val activity = controller.get()
+                assertNotNull(activity)
+                val expected = LocaleHelper.supportedLanguages.first { it.tag == tag }
+                val btnLang = activity.findViewById<TextView>(R.id.btnLanguage)
+                assertEquals("🌐 ${expected.shortLabel}", btnLang.text.toString())
+                controller.destroy()
+            }
+        } finally {
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+            hostController.destroy()
+        }
+    }
+
+    @Test
+    fun windowInsets_applySystemBarsAndCutoutWithoutCompounding() {
+        val activity = Robolectric.buildActivity(MainActivity::class.java).setup().get()
+        val root = activity.findViewById<LinearLayout>(R.id.rootContainer)
+        val header = activity.findViewById<LinearLayout>(R.id.headerContainer)
+        val banner = activity.findViewById<FrameLayout>(R.id.adBannerContainer)
+
+        val baseHeaderLeft = header.paddingLeft
+        val baseHeaderTop = header.paddingTop
+        val baseHeaderRight = header.paddingRight
+        val baseBannerBottom = banner.paddingBottom
+
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(10, 84, 12, 64))
+            .setInsets(WindowInsetsCompat.Type.displayCutout(), Insets.of(16, 84, 0, 0))
+            .build()
+
+        // First dispatch
+        ViewCompat.dispatchApplyWindowInsets(root, insets)
+        assertEquals(baseHeaderTop + 84, header.paddingTop)
+        assertEquals(baseHeaderLeft + 16, header.paddingLeft)
+        assertEquals(baseHeaderRight + 12, header.paddingRight)
+        assertEquals(baseBannerBottom + 64, banner.paddingBottom)
+
+        // Repeated dispatch must NOT compound padding
+        ViewCompat.dispatchApplyWindowInsets(root, insets)
+        assertEquals(baseHeaderTop + 84, header.paddingTop)
+        assertEquals(baseHeaderLeft + 16, header.paddingLeft)
+        assertEquals(baseHeaderRight + 12, header.paddingRight)
+        assertEquals(baseBannerBottom + 64, banner.paddingBottom)
+
+        // Dispatch with zero insets resets cleanly to base padding
+        val zeroInsets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.NONE)
+            .setInsets(WindowInsetsCompat.Type.displayCutout(), Insets.NONE)
+            .build()
+        ViewCompat.dispatchApplyWindowInsets(root, zeroInsets)
+        assertEquals(baseHeaderTop, header.paddingTop)
+        assertEquals(baseBannerBottom, banner.paddingBottom)
     }
 
     @Test
@@ -98,9 +216,9 @@ class PdfConverterRuntimeTest {
         val sampleJson = """
             {
               "apps": [
-                {"packageId": "org.allpick.pdfconverter", "name": "PDF 변환기", "live": true},
-                {"packageId": "org.allpick.ocrscanner", "name": "OCR 스캐너", "subtitle": "다국어 OCR", "badge": "AI", "accent": "#4F46E5", "live": true},
-                {"packageId": "org.allpick.qrgenerator", "name": "QR 제작기", "live": false}
+                {"packageId": "org.allpick.pdfconverter", "name": "PDF Converter", "live": true},
+                {"packageId": "org.allpick.ocrscanner", "name": "OCR Scanner", "subtitle": "Multilingual OCR", "badge": "AI", "accent": "#4F46E5", "live": true},
+                {"packageId": "org.allpick.qrgenerator", "name": "QR Generator", "live": false}
               ]
             }
         """.trimIndent()

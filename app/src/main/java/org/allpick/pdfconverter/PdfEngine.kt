@@ -80,16 +80,16 @@ object PdfEngine {
         onProgress: (Int, String) -> Unit
     ): PdfConversionResult {
         ensureInit(context)
-        require(imageUris.isNotEmpty()) { "변환할 이미지를 선택해주세요." }
+        require(imageUris.isNotEmpty()) { context.getString(R.string.err_select_images) }
 
         val tempPdf = File(context.cacheDir, "img2pdf_${System.currentTimeMillis()}.pdf")
         PDDocument().use { doc ->
             imageUris.forEachIndexed { idx, uri ->
                 val pct = ((idx * 90) / imageUris.size).coerceIn(5, 90)
-                onProgress(pct, "이미지 처리 중 (${idx + 1}/${imageUris.size})...")
+                onProgress(pct, context.getString(R.string.progress_processing_image, idx + 1, imageUris.size))
 
                 val bmp = decodeRotatedBitmap(context, uri, maxEdgePx = 2200)
-                    ?: throw IllegalStateException("이미지를 읽을 수 없습니다 (${idx + 1}번).")
+                    ?: throw IllegalStateException(context.getString(R.string.err_cannot_read_image, idx + 1))
                 try {
                     val pdImage = JPEGFactory.createFromImage(doc, bmp, 0.88f)
                     val pageRect: PDRectangle
@@ -132,17 +132,17 @@ object PdfEngine {
                     bmp.recycle()
                 }
             }
-            onProgress(94, "PDF 저장 중...")
+            onProgress(94, context.getString(R.string.progress_saving_pdf))
             doc.save(tempPdf)
         }
 
         val outName = "Allpick_Images_${PdfStorageHelper.timestampTag()}.pdf"
         val saved = PdfStorageHelper.savePdfFile(context, tempPdf, outName)
         tempPdf.delete()
-        onProgress(100, "완료!")
+        onProgress(100, context.getString(R.string.progress_done))
         return PdfConversionResult(
             outputs = listOf(saved),
-            summaryTitle = "이미지 ${imageUris.size}장 → PDF 변환 완료!",
+            summaryTitle = context.getString(R.string.result_img_to_pdf_title, imageUris.size),
             summaryDetail = "${saved.locationLabel} (${PdfPageRangeParser.formatBytes(saved.sizeBytes)})"
         )
     }
@@ -163,14 +163,17 @@ object PdfEngine {
             ParcelFileDescriptor.open(tempInput, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
                 PdfRenderer(pfd).use { renderer ->
                     val total = renderer.pageCount
-                    require(total > 0) { "유효한 페이지가 없는 PDF입니다." }
+                    require(total > 0) { context.getString(R.string.err_pdf_no_valid_pages) }
                     val indices = PdfPageRangeParser.parse(rangeInput, total, defaultAll = true)
-                    require(indices.isNotEmpty()) { "페이지 범위를 확인해주세요 (1~$total)." }
+                    require(indices.isNotEmpty()) { context.getString(R.string.err_invalid_page_range, total) }
 
                     val stamp = PdfStorageHelper.timestampTag()
                     indices.forEachIndexed { step, pageIndex ->
                         val pct = ((step * 92) / indices.size).coerceIn(5, 92)
-                        onProgress(pct, "페이지 ${pageIndex + 1} 렌더링 중 (${step + 1}/${indices.size})...")
+                        onProgress(
+                            pct,
+                            context.getString(R.string.progress_rendering_page, pageIndex + 1, step + 1, indices.size)
+                        )
                         renderer.openPage(pageIndex).use { page ->
                             val scale = minOf(2.4f, 2200f / maxOf(page.width, page.height).coerceAtLeast(1))
                             val w = (page.width * scale).toInt().coerceAtLeast(1)
@@ -192,12 +195,12 @@ object PdfEngine {
             tempInput.delete()
         }
 
-        onProgress(100, "완료!")
+        onProgress(100, context.getString(R.string.progress_done))
         val fmtLabel = if (formatPng) "PNG" else "JPG"
         return PdfConversionResult(
             outputs = outputs,
-            summaryTitle = "PDF ${outputs.size}페이지 → $fmtLabel 저장 완료!",
-            summaryDetail = "갤러리 Pictures/AllpickPDF 폴더에 ${outputs.size}장 저장되었습니다."
+            summaryTitle = context.getString(R.string.result_pdf_to_img_title, outputs.size, fmtLabel),
+            summaryDetail = context.getString(R.string.result_pdf_to_img_detail, outputs.size)
         )
     }
 
@@ -210,7 +213,7 @@ object PdfEngine {
         onProgress: (Int, String) -> Unit
     ): PdfConversionResult {
         ensureInit(context)
-        require(pdfUris.size >= 2) { "합칠 PDF 파일을 2개 이상 선택해주세요." }
+        require(pdfUris.size >= 2) { context.getString(R.string.err_merge_select_two) }
 
         val tempPdf = File(context.cacheDir, "merged_${System.currentTimeMillis()}.pdf")
         val openedSources = ArrayList<PDDocument>()
@@ -220,9 +223,9 @@ object PdfEngine {
             PDDocument().use { merged ->
                 pdfUris.forEachIndexed { idx, uri ->
                     val pct = ((idx * 85) / pdfUris.size).coerceIn(5, 85)
-                    onProgress(pct, "PDF 합치는 중 (${idx + 1}/${pdfUris.size})...")
+                    onProgress(pct, context.getString(R.string.progress_merging_pdf, idx + 1, pdfUris.size))
                     val inputStream = context.contentResolver.openInputStream(uri)
-                        ?: throw IllegalStateException("PDF 파일을 열 수 없습니다 (${idx + 1}번).")
+                        ?: throw IllegalStateException(context.getString(R.string.err_cannot_open_pdf_index, idx + 1))
                     val srcDoc = inputStream.use { PDDocument.load(it) }
                     openedSources.add(srcDoc)
                     for (pageIdx in 0 until srcDoc.numberOfPages) {
@@ -230,7 +233,7 @@ object PdfEngine {
                         totalPages++
                     }
                 }
-                onProgress(92, "병합 PDF 저장 중...")
+                onProgress(92, context.getString(R.string.progress_saving_merged_pdf))
                 merged.save(tempPdf)
             }
         } finally {
@@ -245,10 +248,10 @@ object PdfEngine {
         val outName = "Allpick_Merged_${PdfStorageHelper.timestampTag()}.pdf"
         val saved = PdfStorageHelper.savePdfFile(context, tempPdf, outName)
         tempPdf.delete()
-        onProgress(100, "완료!")
+        onProgress(100, context.getString(R.string.progress_done))
         return PdfConversionResult(
             outputs = listOf(saved),
-            summaryTitle = "PDF ${pdfUris.size}개 합치기 완료 (총 ${totalPages}페이지)!",
+            summaryTitle = context.getString(R.string.result_merge_title, pdfUris.size, totalPages),
             summaryDetail = "${saved.locationLabel} (${PdfPageRangeParser.formatBytes(saved.sizeBytes)})"
         )
     }
@@ -266,25 +269,25 @@ object PdfEngine {
         val tempPdf = File(context.cacheDir, "split_${System.currentTimeMillis()}.pdf")
         val extractedCount: Int
 
-        onProgress(20, "PDF 분석 중...")
+        onProgress(20, context.getString(R.string.progress_analyzing_pdf))
         val inputStream = context.contentResolver.openInputStream(pdfUri)
-            ?: throw IllegalStateException("PDF 파일을 열 수 없습니다.")
+            ?: throw IllegalStateException(context.getString(R.string.err_cannot_open_pdf))
 
         inputStream.use { stream ->
             PDDocument.load(stream).use { src ->
                 val total = src.numberOfPages
-                require(total > 0) { "페이지가 없는 PDF입니다." }
+                require(total > 0) { context.getString(R.string.err_pdf_empty) }
                 val indices = PdfPageRangeParser.parse(rangeInput, total, defaultAll = false)
-                require(indices.isNotEmpty()) { "추출할 페이지 범위를 확인해주세요 (1~$total)." }
+                require(indices.isNotEmpty()) { context.getString(R.string.err_split_range, total) }
                 extractedCount = indices.size
 
                 PDDocument().use { outDoc ->
                     indices.forEachIndexed { step, pageIdx ->
                         val pct = 25 + ((step * 65) / indices.size)
-                        onProgress(pct, "페이지 ${pageIdx + 1} 추출 중...")
+                        onProgress(pct, context.getString(R.string.progress_extracting_page, pageIdx + 1))
                         outDoc.importPage(src.getPage(pageIdx))
                     }
-                    onProgress(93, "분할 PDF 저장 중...")
+                    onProgress(93, context.getString(R.string.progress_saving_split_pdf))
                     outDoc.save(tempPdf)
                 }
             }
@@ -293,10 +296,10 @@ object PdfEngine {
         val outName = "Allpick_Split_${PdfStorageHelper.timestampTag()}.pdf"
         val saved = PdfStorageHelper.savePdfFile(context, tempPdf, outName)
         tempPdf.delete()
-        onProgress(100, "완료!")
+        onProgress(100, context.getString(R.string.progress_done))
         return PdfConversionResult(
             outputs = listOf(saved),
-            summaryTitle = "${extractedCount}페이지 추출 완료!",
+            summaryTitle = context.getString(R.string.result_split_title, extractedCount),
             summaryDetail = "${saved.locationLabel} (${PdfPageRangeParser.formatBytes(saved.sizeBytes)})"
         )
     }
@@ -317,9 +320,9 @@ object PdfEngine {
         var pageCount = 0
 
         if (compressMode == CompressMode.NONE) {
-            onProgress(25, "무손실 회전 적용 중...")
+            onProgress(25, context.getString(R.string.progress_rotating_lossless))
             val inputStream = context.contentResolver.openInputStream(pdfUri)
-                ?: throw IllegalStateException("PDF 파일을 열 수 없습니다.")
+                ?: throw IllegalStateException(context.getString(R.string.err_cannot_open_pdf))
             inputStream.use { stream ->
                 PDDocument.load(stream).use { doc ->
                     pageCount = doc.numberOfPages
@@ -327,7 +330,7 @@ object PdfEngine {
                         val page = doc.getPage(i)
                         page.rotation = (page.rotation + rotateDegrees) % 360
                     }
-                    onProgress(85, "PDF 저장 중...")
+                    onProgress(85, context.getString(R.string.progress_saving_pdf))
                     doc.save(tempOut)
                 }
             }
@@ -341,11 +344,11 @@ object PdfEngine {
                 ParcelFileDescriptor.open(tempIn, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
                     PdfRenderer(pfd).use { renderer ->
                         pageCount = renderer.pageCount
-                        require(pageCount > 0) { "페이지가 없는 PDF입니다." }
+                        require(pageCount > 0) { context.getString(R.string.err_pdf_empty) }
                         PDDocument().use { outDoc ->
                             for (i in 0 until pageCount) {
                                 val pct = ((i * 90) / pageCount).coerceIn(5, 90)
-                                onProgress(pct, "페이지 압축 중 (${i + 1}/$pageCount)...")
+                                onProgress(pct, context.getString(R.string.progress_compressing_page, i + 1, pageCount))
                                 renderer.openPage(i).use { page ->
                                     val scale = minOf(dpiScale, maxEdge / maxOf(page.width, page.height).coerceAtLeast(1))
                                     val w = (page.width * scale).toInt().coerceAtLeast(1)
@@ -376,7 +379,7 @@ object PdfEngine {
                                     }
                                 }
                             }
-                            onProgress(94, "압축 PDF 저장 중...")
+                            onProgress(94, context.getString(R.string.progress_saving_compressed_pdf))
                             outDoc.save(tempOut)
                         }
                     }
@@ -389,11 +392,15 @@ object PdfEngine {
         val outName = "Allpick_Optimized_${PdfStorageHelper.timestampTag()}.pdf"
         val saved = PdfStorageHelper.savePdfFile(context, tempOut, outName)
         tempOut.delete()
-        onProgress(100, "완료!")
+        onProgress(100, context.getString(R.string.progress_done))
 
         val sizeComparison = if (origSize > 0) {
             val ratio = ((origSize - saved.sizeBytes) * 100L / origSize)
-            val deltaText = if (ratio > 0) " (${ratio}% 절감)" else ""
+            val deltaText = if (ratio > 0) {
+                " (${context.getString(R.string.result_size_saved_suffix, ratio.toInt())})"
+            } else {
+                ""
+            }
             "${PdfPageRangeParser.formatBytes(origSize)} → ${PdfPageRangeParser.formatBytes(saved.sizeBytes)}$deltaText"
         } else {
             PdfPageRangeParser.formatBytes(saved.sizeBytes)
@@ -401,7 +408,7 @@ object PdfEngine {
 
         return PdfConversionResult(
             outputs = listOf(saved),
-            summaryTitle = "PDF 최적화 완료 (${pageCount}페이지)!",
+            summaryTitle = context.getString(R.string.result_optimize_title, pageCount),
             summaryDetail = "${saved.locationLabel}\n$sizeComparison"
         )
     }
@@ -433,7 +440,7 @@ object PdfEngine {
     private fun copyUriToTempFile(context: Context, uri: Uri, prefix: String): File {
         val temp = File(context.cacheDir, "${prefix}_${System.currentTimeMillis()}.pdf")
         val input = context.contentResolver.openInputStream(uri)
-            ?: throw IllegalStateException("선택한 PDF 파일을 읽을 수 없습니다.")
+            ?: throw IllegalStateException(context.getString(R.string.err_cannot_read_selected_pdf))
         input.use { ins ->
             FileOutputStream(temp).use { out -> ins.copyTo(out) }
         }

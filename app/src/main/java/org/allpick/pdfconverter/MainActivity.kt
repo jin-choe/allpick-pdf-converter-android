@@ -21,8 +21,6 @@ import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -51,6 +49,8 @@ data class SelectedFileItem(
 )
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var btnLanguage: TextView
 
     private lateinit var btnModeImgToPdf: MaterialButton
     private lateinit var btnModePdfToImg: MaterialButton
@@ -132,6 +132,7 @@ class MainActivity : AppCompatActivity() {
 
         bindViews()
         applySystemBarInsets()
+        updateLanguageButton()
         wireActions()
         switchMode(ConverterMode.IMAGE_TO_PDF, clearList = false)
         renderHistory()
@@ -147,6 +148,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        updateLanguageButton()
         bannerAdView?.resume()
     }
 
@@ -162,6 +164,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindViews() {
+        btnLanguage = findViewById(R.id.btnLanguage)
+
         btnModeImgToPdf = findViewById(R.id.btnModeImgToPdf)
         btnModePdfToImg = findViewById(R.id.btnModePdfToImg)
         btnModeMerge = findViewById(R.id.btnModeMerge)
@@ -207,23 +211,27 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applySystemBarInsets() {
-        val header = findViewById<LinearLayout>(R.id.headerContainer)
-        val baseTop = header.paddingTop
-        val baseBottom = adBannerContainer.paddingBottom
-        ViewCompat.setOnApplyWindowInsetsListener(window.decorView.rootView) { _, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            header.setPadding(header.paddingLeft, baseTop + bars.top, header.paddingRight, header.paddingBottom)
-            adBannerContainer.setPadding(
-                adBannerContainer.paddingLeft,
-                adBannerContainer.paddingTop,
-                adBannerContainer.paddingRight,
-                baseBottom + bars.bottom
-            )
-            insets
-        }
+        SystemBarsHelper.applyToActivity(
+            activity = this,
+            rootView = findViewById(R.id.rootContainer),
+            topView = findViewById(R.id.headerContainer),
+            bottomView = adBannerContainer,
+            horizontalViews = listOf(
+                findViewById(R.id.modeTabsScroll),
+                findViewById(R.id.mainScrollView)
+            ),
+            lightStatusBars = false,
+            lightNavigationBars = true
+        )
+    }
+
+    private fun updateLanguageButton() {
+        btnLanguage.text = LocaleHelper.formatButtonLabel(this)
     }
 
     private fun wireActions() {
+        btnLanguage.setOnClickListener { LocaleHelper.showLanguagePicker(this) }
+
         btnModeImgToPdf.setOnClickListener { switchMode(ConverterMode.IMAGE_TO_PDF, clearList = true) }
         btnModePdfToImg.setOnClickListener { switchMode(ConverterMode.PDF_TO_IMAGE, clearList = true) }
         btnModeMerge.setOnClickListener { switchMode(ConverterMode.MERGE_PDF, clearList = true) }
@@ -299,34 +307,34 @@ class MainActivity : AppCompatActivity() {
 
         when (mode) {
             ConverterMode.IMAGE_TO_PDF -> {
-                tvModeTitle.text = "이미지 → PDF 변환"
-                tvModeDesc.text = "사진 여러 장을 선택해 순서를 맞추고 한 개의 깔끔한 PDF로 저장합니다."
-                btnPickFiles.text = "사진 선택 (여러 장)"
-                btnConvert.text = "PDF로 변환하기"
+                tvModeTitle.text = getString(R.string.mode_title_img_to_pdf)
+                tvModeDesc.text = getString(R.string.mode_desc_img_to_pdf)
+                btnPickFiles.text = getString(R.string.btn_pick_images)
+                btnConvert.text = getString(R.string.btn_convert_img_to_pdf)
             }
             ConverterMode.PDF_TO_IMAGE -> {
-                tvModeTitle.text = "PDF → 이미지(JPG/PNG) 추출"
-                tvModeDesc.text = "PDF의 원하는 페이지를 고화질 이미지로 변환해 갤러리에 저장합니다."
-                btnPickFiles.text = "PDF 파일 선택"
-                btnConvert.text = "이미지로 추출하기"
+                tvModeTitle.text = getString(R.string.mode_title_pdf_to_img)
+                tvModeDesc.text = getString(R.string.mode_desc_pdf_to_img)
+                btnPickFiles.text = getString(R.string.btn_pick_pdf)
+                btnConvert.text = getString(R.string.btn_convert_pdf_to_img)
             }
             ConverterMode.MERGE_PDF -> {
-                tvModeTitle.text = "PDF 합치기 (병합)"
-                tvModeDesc.text = "여러 개의 PDF 파일을 원하는 순서대로 하나의 PDF로 무손실 병합합니다."
-                btnPickFiles.text = "PDF 추가 (2개 이상)"
-                btnConvert.text = "PDF 하나로 합치기"
+                tvModeTitle.text = getString(R.string.mode_title_merge)
+                tvModeDesc.text = getString(R.string.mode_desc_merge)
+                btnPickFiles.text = getString(R.string.btn_pick_pdfs_multi)
+                btnConvert.text = getString(R.string.btn_convert_merge)
             }
             ConverterMode.SPLIT_PDF -> {
-                tvModeTitle.text = "PDF 나누기 (페이지 추출)"
-                tvModeDesc.text = "원하는 페이지 번호나 범위(예: 1-3, 5)만 골라 새 PDF로 저장합니다."
-                btnPickFiles.text = "PDF 파일 선택"
-                btnConvert.text = "선택 페이지 추출하기"
+                tvModeTitle.text = getString(R.string.mode_title_split)
+                tvModeDesc.text = getString(R.string.mode_desc_split)
+                btnPickFiles.text = getString(R.string.btn_pick_pdf)
+                btnConvert.text = getString(R.string.btn_convert_split)
             }
             ConverterMode.OPTIMIZE_PDF -> {
-                tvModeTitle.text = "PDF 용량 압축 · 페이지 회전"
-                tvModeDesc.text = "이메일·제출용으로 PDF 용량을 줄이거나 페이지를 90°/180°/270° 회전합니다."
-                btnPickFiles.text = "PDF 파일 선택"
-                btnConvert.text = "최적화 적용하기"
+                tvModeTitle.text = getString(R.string.mode_title_optimize)
+                tvModeDesc.text = getString(R.string.mode_desc_optimize)
+                btnPickFiles.text = getString(R.string.btn_pick_pdf)
+                btnConvert.text = getString(R.string.btn_convert_optimize)
             }
         }
         renderSelectedFiles()
@@ -355,11 +363,15 @@ class MainActivity : AppCompatActivity() {
     private fun renderSelectedFiles() {
         selectedFilesContainer.removeAllViews()
         if (selectedFiles.isEmpty()) {
-            tvSelectedSummary.text = "선택된 파일 없음"
+            tvSelectedSummary.text = getString(R.string.selected_files_empty)
             return
         }
         val totalBytes = selectedFiles.sumOf { it.sizeBytes }
-        tvSelectedSummary.text = "선택된 파일 ${selectedFiles.size}개 (${PdfPageRangeParser.formatBytes(totalBytes)})"
+        tvSelectedSummary.text = getString(
+            R.string.selected_files_summary,
+            selectedFiles.size,
+            PdfPageRangeParser.formatBytes(totalBytes)
+        )
 
         val d = resources.displayMetrics.density
         fun dp(v: Int): Int = (v * d).toInt()
@@ -395,7 +407,7 @@ class MainActivity : AppCompatActivity() {
                 maxLines = 1
                 ellipsize = TextUtils.TruncateAt.MIDDLE
             }
-            val pageStr = item.pageCount?.let { " · ${it}페이지" }.orEmpty()
+            val pageStr = item.pageCount?.let { " · " + getString(R.string.file_pages_suffix, it) }.orEmpty()
             val subTv = TextView(this).apply {
                 text = "${PdfPageRangeParser.formatBytes(item.sizeBytes)}$pageStr"
                 setTextColor(Color.parseColor("#64748B"))
@@ -451,11 +463,11 @@ class MainActivity : AppCompatActivity() {
     private fun startConversion() {
         if (isWorking) return
         if (selectedFiles.isEmpty()) {
-            Toast.makeText(this, "먼저 변환할 파일을 선택해주세요.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_select_file_first), Toast.LENGTH_SHORT).show()
             return
         }
         if (activeMode == ConverterMode.MERGE_PDF && selectedFiles.size < 2) {
-            Toast.makeText(this, "PDF 합치기는 2개 이상의 파일이 필요합니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_merge_need_two), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -464,7 +476,7 @@ class MainActivity : AppCompatActivity() {
         resultContainer.visibility = View.GONE
         progressContainer.visibility = View.VISIBLE
         progressBar.progress = 5
-        tvProgressStatus.text = "작업 준비 중..."
+        tvProgressStatus.text = getString(R.string.status_preparing)
 
         val uris = selectedFiles.map { it.uri }
         val fitA4 = rbPageA4.isChecked
@@ -525,7 +537,7 @@ class MainActivity : AppCompatActivity() {
             } catch (e: Throwable) {
                 Toast.makeText(
                     this@MainActivity,
-                    e.message ?: "변환 중 오류가 발생했습니다.",
+                    e.message ?: getString(R.string.toast_conversion_error),
                     Toast.LENGTH_LONG
                 ).show()
             } finally {
@@ -584,7 +596,7 @@ class MainActivity : AppCompatActivity() {
             })
             row.addView(col)
             row.addView(TextView(this).apply {
-                text = "열기"
+                text = getString(R.string.btn_open_short)
                 setTextColor(Color.parseColor("#2563EB"))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setPadding(dp(8), dp(4), dp(4), dp(4))
@@ -602,7 +614,7 @@ class MainActivity : AppCompatActivity() {
                 }
             )
         } catch (_: Throwable) {
-            Toast.makeText(this, "파일을 열 수 있는 뷰어 앱이 없습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_no_viewer_app), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -621,9 +633,9 @@ class MainActivity : AppCompatActivity() {
                     addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 }
             }
-            startActivity(Intent.createChooser(intent, "변환 결과 공유"))
+            startActivity(Intent.createChooser(intent, getString(R.string.share_chooser_title)))
         } catch (_: Throwable) {
-            Toast.makeText(this, "공유할 앱을 찾지 못했습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_no_share_app), Toast.LENGTH_SHORT).show()
         }
     }
 

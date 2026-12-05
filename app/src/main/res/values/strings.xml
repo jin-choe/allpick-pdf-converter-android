@@ -1,4 +1,132 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PDF 변환기</string>
+    <string name="app_name">PDF Converter</string>
+
+    <!-- Header -->
+    <string name="header_title">Allpick PDF Converter</string>
+    <string name="header_badge_offline" formatted="false">100% Offline</string>
+    <string name="header_subtitle">Image↔PDF · Merge · Split · Compress &amp; Rotate (No server upload)</string>
+
+    <!-- Language Switcher -->
+    <string name="language_dialog_title">Language</string>
+    <string name="language_button_content_desc">Change language</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Mode Tabs -->
+    <string name="tab_img_to_pdf">Image→PDF</string>
+    <string name="tab_pdf_to_img">PDF→Image</string>
+    <string name="tab_merge">Merge PDF</string>
+    <string name="tab_split">Split PDF</string>
+    <string name="tab_optimize">Compress &amp; Rotate</string>
+
+    <!-- Mode Titles, Descriptions & Actions -->
+    <string name="mode_title_img_to_pdf">Image → PDF Converter</string>
+    <string name="mode_desc_img_to_pdf">Select multiple photos, arrange their order, and save them as one clean PDF.</string>
+    <string name="btn_pick_images">Select Photos (Multiple)</string>
+    <string name="btn_convert_img_to_pdf">Convert to PDF</string>
+
+    <string name="mode_title_pdf_to_img">PDF → Image (JPG/PNG)</string>
+    <string name="mode_desc_pdf_to_img">Convert selected PDF pages to high-resolution images and save them to your gallery.</string>
+    <string name="btn_pick_pdf">Select PDF File</string>
+    <string name="btn_convert_pdf_to_img">Extract as Images</string>
+
+    <string name="mode_title_merge">Merge PDFs</string>
+    <string name="mode_desc_merge">Losslessly combine multiple PDF files into one PDF in your preferred order.</string>
+    <string name="btn_pick_pdfs_multi">Add PDFs (2 or more)</string>
+    <string name="btn_convert_merge">Merge into One PDF</string>
+
+    <string name="mode_title_split">Split PDF (Extract Pages)</string>
+    <string name="mode_desc_split">Extract only the pages or ranges you need (e.g. 1-3, 5) into a new PDF.</string>
+    <string name="btn_convert_split">Extract Selected Pages</string>
+
+    <string name="mode_title_optimize">Compress &amp; Rotate PDF</string>
+    <string name="mode_desc_optimize">Reduce PDF file size for email or upload, or rotate pages 90°/180°/270°.</string>
+    <string name="btn_convert_optimize">Apply Optimization</string>
+
+    <!-- File List -->
+    <string name="btn_clear">Clear</string>
+    <string name="selected_files_empty">No files selected</string>
+    <string name="selected_files_summary">%1$d file(s) selected (%2$s)</string>
+    <string name="file_pages_suffix">%1$d pages</string>
+
+    <!-- Options -->
+    <string name="label_page_size_option">Page Size Option</string>
+    <string name="radio_page_a4">Fit to A4</string>
+    <string name="radio_page_original">Original Aspect Ratio</string>
+
+    <string name="label_output_image_format">Output Image Format</string>
+    <string name="radio_format_jpg">JPG (Smaller)</string>
+    <string name="radio_format_png">PNG (Lossless)</string>
+    <string name="hint_pdf_to_img_range">Page range (leave empty for all, e.g. 1-3, 5)</string>
+
+    <string name="label_split_range">Pages to Extract</string>
+    <string name="hint_split_range">e.g. 1-3, 5, 8-10 (leave empty for page 1 only)</string>
+
+    <string name="label_compress_level">Compression Level</string>
+    <string name="radio_compress_standard">Standard (Recommended · Balanced quality &amp; size)</string>
+    <string name="radio_compress_strong">Strong (Smallest size for email &amp; upload)</string>
+    <string name="radio_compress_none">No Compression (Lossless rotation only)</string>
+    <string name="label_rotate_clockwise">Page Rotation (Clockwise)</string>
+
+    <!-- Progress & Result -->
+    <string name="status_processing">Processing…</string>
+    <string name="status_preparing">Preparing task…</string>
+    <string name="result_title_default">Conversion Complete!</string>
+    <string name="btn_open_file">Open File</string>
+    <string name="btn_share">Share</string>
+
+    <!-- History & Footer -->
+    <string name="section_recent_history">Recent Conversions</string>
+    <string name="empty_history">No conversion history yet. Select files above to get started.</string>
+    <string name="btn_open_short">Open</string>
+    <string name="footer_web_tools">Open Allpick Web PDF Tools (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">🔒 100% On-Device Processing · No Server Upload  |  Privacy Policy</string>
+
+    <!-- Toasts & Share -->
+    <string name="toast_select_file_first">Please select files to convert first.</string>
+    <string name="toast_merge_need_two">Select at least 2 PDF files to merge.</string>
+    <string name="toast_conversion_error">An error occurred during conversion.</string>
+    <string name="toast_no_viewer_app">No app found to open this file.</string>
+    <string name="share_chooser_title">Share Conversion Result</string>
+    <string name="toast_no_share_app">No app found to share files.</string>
+
+    <!-- PDF Engine Progress, Errors & Summaries -->
+    <string name="err_select_images">Please select images to convert.</string>
+    <string name="progress_processing_image">Processing image (%1$d/%2$d)…</string>
+    <string name="err_cannot_read_image">Cannot read image #%1$d.</string>
+    <string name="progress_saving_pdf">Saving PDF…</string>
+    <string name="progress_done">Done!</string>
+    <string name="result_img_to_pdf_title">%1$d image(s) → PDF saved!</string>
+
+    <string name="err_pdf_no_valid_pages">This PDF has no valid pages.</string>
+    <string name="err_invalid_page_range">Please check the page range (1–%1$d).</string>
+    <string name="progress_rendering_page">Rendering page %1$d (%2$d/%3$d)…</string>
+    <string name="result_pdf_to_img_title">%1$d PDF page(s) → %2$s saved!</string>
+    <string name="result_pdf_to_img_detail">Saved %1$d image(s) to Gallery (Pictures/AllpickPDF).</string>
+
+    <string name="err_merge_select_two">Please select at least 2 PDF files to merge.</string>
+    <string name="progress_merging_pdf">Merging PDF (%1$d/%2$d)…</string>
+    <string name="err_cannot_open_pdf_index">Cannot open PDF file #%1$d.</string>
+    <string name="progress_saving_merged_pdf">Saving merged PDF…</string>
+    <string name="result_merge_title">Merged %1$d PDFs (%2$d pages total)!</string>
+
+    <string name="progress_analyzing_pdf">Analyzing PDF…</string>
+    <string name="err_cannot_open_pdf">Cannot open the PDF file.</string>
+    <string name="err_pdf_empty">This PDF has no pages.</string>
+    <string name="err_split_range">Please check the pages to extract (1–%1$d).</string>
+    <string name="progress_extracting_page">Extracting page %1$d…</string>
+    <string name="progress_saving_split_pdf">Saving split PDF…</string>
+    <string name="result_split_title">Extracted %1$d page(s)!</string>
+
+    <string name="progress_rotating_lossless">Applying lossless rotation…</string>
+    <string name="progress_compressing_page">Compressing page (%1$d/%2$d)…</string>
+    <string name="progress_saving_compressed_pdf">Saving compressed PDF…</string>
+    <string name="result_size_saved_suffix">%1$d%% saved</string>
+    <string name="result_optimize_title">PDF optimized (%1$d pages)!</string>
+    <string name="err_cannot_read_selected_pdf">Cannot read the selected PDF file.</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">More Free Apps by Allpick</string>
+    <string name="cross_promo_subtitle">Download directly from Google Play</string>
+    <string name="cross_promo_cta">Get on Google Play →</string>
 </resources>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PDF 변환기</string>
+
+    <!-- Header -->
+    <string name="header_title">Allpick PDF 변환기</string>
+    <string name="header_badge_offline" formatted="false">100% 오프라인</string>
+    <string name="header_subtitle">이미지↔PDF · 합치기 · 나누기 · 압축·회전 (서버 전송 없음)</string>
+
+    <!-- Language Switcher -->
+    <string name="language_dialog_title">언어 설정</string>
+    <string name="language_button_content_desc">언어 변경</string>
+    <string name="btn_cancel">취소</string>
+
+    <!-- Mode Tabs -->
+    <string name="tab_img_to_pdf">이미지→PDF</string>
+    <string name="tab_pdf_to_img">PDF→이미지</string>
+    <string name="tab_merge">PDF 합치기</string>
+    <string name="tab_split">PDF 나누기</string>
+    <string name="tab_optimize">압축·회전</string>
+
+    <!-- Mode Titles, Descriptions & Actions -->
+    <string name="mode_title_img_to_pdf">이미지 → PDF 변환</string>
+    <string name="mode_desc_img_to_pdf">사진 여러 장을 선택해 순서를 맞추고 한 개의 깔끔한 PDF로 저장합니다.</string>
+    <string name="btn_pick_images">사진 선택 (여러 장)</string>
+    <string name="btn_convert_img_to_pdf">PDF로 변환하기</string>
+
+    <string name="mode_title_pdf_to_img">PDF → 이미지(JPG/PNG) 추출</string>
+    <string name="mode_desc_pdf_to_img">PDF의 원하는 페이지를 고화질 이미지로 변환해 갤러리에 저장합니다.</string>
+    <string name="btn_pick_pdf">PDF 파일 선택</string>
+    <string name="btn_convert_pdf_to_img">이미지로 추출하기</string>
+
+    <string name="mode_title_merge">PDF 합치기 (병합)</string>
+    <string name="mode_desc_merge">여러 개의 PDF 파일을 원하는 순서대로 하나의 PDF로 무손실 병합합니다.</string>
+    <string name="btn_pick_pdfs_multi">PDF 추가 (2개 이상)</string>
+    <string name="btn_convert_merge">PDF 하나로 합치기</string>
+
+    <string name="mode_title_split">PDF 나누기 (페이지 추출)</string>
+    <string name="mode_desc_split">원하는 페이지 번호나 범위(예: 1-3, 5)만 골라 새 PDF로 저장합니다.</string>
+    <string name="btn_convert_split">선택 페이지 추출하기</string>
+
+    <string name="mode_title_optimize">PDF 용량 압축 · 페이지 회전</string>
+    <string name="mode_desc_optimize">이메일·제출용으로 PDF 용량을 줄이거나 페이지를 90°/180°/270° 회전합니다.</string>
+    <string name="btn_convert_optimize">최적화 적용하기</string>
+
+    <!-- File List -->
+    <string name="btn_clear">초기화</string>
+    <string name="selected_files_empty">선택된 파일 없음</string>
+    <string name="selected_files_summary">선택된 파일 %1$d개 (%2$s)</string>
+    <string name="file_pages_suffix">%1$d페이지</string>
+
+    <!-- Options -->
+    <string name="label_page_size_option">페이지 크기 옵션</string>
+    <string name="radio_page_a4">A4 맞춤</string>
+    <string name="radio_page_original">사진 원본 비율</string>
+
+    <string name="label_output_image_format">출력 이미지 형식</string>
+    <string name="radio_format_jpg">JPG (가벼움)</string>
+    <string name="radio_format_png">PNG (무손실)</string>
+    <string name="hint_pdf_to_img_range">페이지 범위 (비워두면 전체, 예: 1-3, 5)</string>
+
+    <string name="label_split_range">추출할 페이지 범위</string>
+    <string name="hint_split_range">예: 1-3, 5, 8-10 (비워두면 1페이지만 추출)</string>
+
+    <string name="label_compress_level">용량 압축 수준</string>
+    <string name="radio_compress_standard">표준 압축 (추천 · 화질 유지 + 용량 절감)</string>
+    <string name="radio_compress_strong">강력 압축 (제출·이메일용 최소 용량)</string>
+    <string name="radio_compress_none">압축 안 함 (무손실 페이지 회전만 적용)</string>
+    <string name="label_rotate_clockwise">페이지 회전 (시계 방향)</string>
+
+    <!-- Progress & Result -->
+    <string name="status_processing">처리 중...</string>
+    <string name="status_preparing">작업 준비 중...</string>
+    <string name="result_title_default">변환 완료!</string>
+    <string name="btn_open_file">파일 열기</string>
+    <string name="btn_share">공유하기</string>
+
+    <!-- History & Footer -->
+    <string name="section_recent_history">최근 변환 기록</string>
+    <string name="empty_history">아직 변환 기록이 없습니다. 위에서 파일을 선택해 시작해보세요.</string>
+    <string name="btn_open_short">열기</string>
+    <string name="footer_web_tools">Allpick PC 웹 PDF 도구 열기 (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">🔒 100% 기기 로컬 처리 · 외부 서버 미전송  |  개인정보처리방침</string>
+
+    <!-- Toasts & Share -->
+    <string name="toast_select_file_first">먼저 변환할 파일을 선택해주세요.</string>
+    <string name="toast_merge_need_two">PDF 합치기는 2개 이상의 파일이 필요합니다.</string>
+    <string name="toast_conversion_error">변환 중 오류가 발생했습니다.</string>
+    <string name="toast_no_viewer_app">파일을 열 수 있는 뷰어 앱이 없습니다.</string>
+    <string name="share_chooser_title">변환 결과 공유</string>
+    <string name="toast_no_share_app">공유할 앱을 찾지 못했습니다.</string>
+
+    <!-- PDF Engine Progress, Errors & Summaries -->
+    <string name="err_select_images">변환할 이미지를 선택해주세요.</string>
+    <string name="progress_processing_image">이미지 처리 중 (%1$d/%2$d)...</string>
+    <string name="err_cannot_read_image">이미지를 읽을 수 없습니다 (%1$d번).</string>
+    <string name="progress_saving_pdf">PDF 저장 중...</string>
+    <string name="progress_done">완료!</string>
+    <string name="result_img_to_pdf_title">이미지 %1$d장 → PDF 변환 완료!</string>
+
+    <string name="err_pdf_no_valid_pages">유효한 페이지가 없는 PDF입니다.</string>
+    <string name="err_invalid_page_range">페이지 범위를 확인해주세요 (1~%1$d).</string>
+    <string name="progress_rendering_page">페이지 %1$d 렌더링 중 (%2$d/%3$d)...</string>
+    <string name="result_pdf_to_img_title">PDF %1$d페이지 → %2$s 저장 완료!</string>
+    <string name="result_pdf_to_img_detail">갤러리 Pictures/AllpickPDF 폴더에 %1$d장 저장되었습니다.</string>
+
+    <string name="err_merge_select_two">합칠 PDF 파일을 2개 이상 선택해주세요.</string>
+    <string name="progress_merging_pdf">PDF 합치는 중 (%1$d/%2$d)...</string>
+    <string name="err_cannot_open_pdf_index">PDF 파일을 열 수 없습니다 (%1$d번).</string>
+    <string name="progress_saving_merged_pdf">병합 PDF 저장 중...</string>
+    <string name="result_merge_title">PDF %1$d개 합치기 완료 (총 %2$d페이지)!</string>
+
+    <string name="progress_analyzing_pdf">PDF 분석 중...</string>
+    <string name="err_cannot_open_pdf">PDF 파일을 열 수 없습니다.</string>
+    <string name="err_pdf_empty">페이지가 없는 PDF입니다.</string>
+    <string name="err_split_range">추출할 페이지 범위를 확인해주세요 (1~%1$d).</string>
+    <string name="progress_extracting_page">페이지 %1$d 추출 중...</string>
+    <string name="progress_saving_split_pdf">분할 PDF 저장 중...</string>
+    <string name="result_split_title">%1$d페이지 추출 완료!</string>
+
+    <string name="progress_rotating_lossless">무손실 회전 적용 중...</string>
+    <string name="progress_compressing_page">페이지 압축 중 (%1$d/%2$d)...</string>
+    <string name="progress_saving_compressed_pdf">압축 PDF 저장 중...</string>
+    <string name="result_size_saved_suffix">%1$d%% 절감</string>
+    <string name="result_optimize_title">PDF 최적화 완료 (%1$d페이지)!</string>
+    <string name="err_cannot_read_selected_pdf">선택한 PDF 파일을 읽을 수 없습니다.</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Allpick 다른 무료 앱</string>
+    <string name="cross_promo_subtitle">Google Play에서 바로 다운로드하세요</string>
+    <string name="cross_promo_cta">Google Play 받기 →</string>
+</resources>

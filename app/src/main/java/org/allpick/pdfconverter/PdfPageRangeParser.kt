@@ -8,7 +8,13 @@ object PdfPageRangeParser {
     fun parse(input: String?, totalPages: Int, defaultAll: Boolean = true): List<Int> {
         if (totalPages <= 0) return emptyList()
         val trimmed = input?.trim().orEmpty()
-        if (trimmed.isEmpty() || trimmed.equals("all", ignoreCase = true) || trimmed == "전체") {
+        if (
+            trimmed.isEmpty() ||
+            trimmed.equals("all", ignoreCase = true) ||
+            trimmed == "전체" ||
+            trimmed == "全部" ||
+            trimmed == "सभी"
+        ) {
             return if (defaultAll) (0 until totalPages).toList() else listOf(0)
         }
 
