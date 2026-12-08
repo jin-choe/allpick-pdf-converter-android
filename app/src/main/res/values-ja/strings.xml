@@ -129,4 +129,29 @@
     <string name="cross_promo_title">Allpickの他の無料アプリ</string>
     <string name="cross_promo_subtitle">Google Playからすぐダウンロード</string>
     <string name="cross_promo_cta">Google Playで入手 →</string>
+
+    <!-- Ad-Free Subscription -->
+    <string name="btn_remove_ads">広告を削除</string>
+    <string name="btn_ad_free_active">✓ 広告なし</string>
+    <string name="ad_free_dialog_title">広告を削除</string>
+    <string name="ad_free_dialog_subtitle">バナー広告・全画面広告なしでAllpick PDF変換を快適にご利用いただけます。</string>
+    <string name="ad_free_active_badge">✓ 広告なしプラン利用中</string>
+    <string name="ad_free_monthly_title">月額プラン</string>
+    <string name="ad_free_monthly_desc">毎月請求・Google Playでいつでも解約可能</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / 月</string>
+    <string name="ad_free_price_monthly_fmt">%1$s / 月</string>
+    <string name="ad_free_yearly_title">年額プラン</string>
+    <string name="ad_free_yearly_desc">一番お得・毎年請求・いつでも解約可能</string>
+    <string name="ad_free_yearly_badge" formatted="false">50% OFF</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / 年</string>
+    <string name="ad_free_price_yearly_fmt">%1$s / 年</string>
+    <string name="ad_free_btn_restore">購入を復元</string>
+    <string name="ad_free_btn_close">閉じる</string>
+    <string name="billing_not_ready">Google Play決済情報を読み込み中です。しばらくしてからもう一度お試しください。</string>
+    <string name="billing_purchase_success">ご購入ありがとうございます！すべての広告が非表示になりました。</string>
+    <string name="billing_already_owned">すでに広告なしプランをご利用中です。</string>
+    <string name="billing_purchase_canceled">購入がキャンセルされました。</string>
+    <string name="billing_purchase_failed">購入を完了できませんでした。もう一度お試しください。</string>
+    <string name="billing_restore_found">サブスクリプションを復元しました！広告が非表示になりました。</string>
+    <string name="billing_restore_none">このGoogleアカウントで有効なサブスクリプションが見つかりませんでした。</string>
 </resources>

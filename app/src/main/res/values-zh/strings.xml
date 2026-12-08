@@ -129,4 +129,29 @@
     <string name="cross_promo_title">Allpick 更多免费应用</string>
     <string name="cross_promo_subtitle">直接在 Google Play 下载</string>
     <string name="cross_promo_cta">前往 Google Play →</string>
+
+    <!-- Ad-Free Subscription -->
+    <string name="btn_remove_ads">去除广告</string>
+    <string name="btn_ad_free_active">✓ 已去广告</string>
+    <string name="ad_free_dialog_title">去除广告</string>
+    <string name="ad_free_dialog_subtitle">畅享无横幅广告和插屏广告的 Allpick PDF 转换器。</string>
+    <string name="ad_free_active_badge">✓ 已开通去广告订阅</string>
+    <string name="ad_free_monthly_title">月度订阅</string>
+    <string name="ad_free_monthly_desc">按月计费 · 可随时在 Google Play 取消</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / 月</string>
+    <string name="ad_free_price_monthly_fmt">%1$s / 月</string>
+    <string name="ad_free_yearly_title">年度订阅</string>
+    <string name="ad_free_yearly_desc">超值推荐 · 按年计费 · 随时可取消</string>
+    <string name="ad_free_yearly_badge" formatted="false">立省 50%</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / 年</string>
+    <string name="ad_free_price_yearly_fmt">%1$s / 年</string>
+    <string name="ad_free_btn_restore">恢复购买</string>
+    <string name="ad_free_btn_close">关闭</string>
+    <string name="billing_not_ready">正在连接 Google Play 结算服务，请稍后再试。</string>
+    <string name="billing_purchase_success">感谢订阅！所有广告已去除。</string>
+    <string name="billing_already_owned">您已拥有有效的去广告订阅。</string>
+    <string name="billing_purchase_canceled">购买已取消。</string>
+    <string name="billing_purchase_failed">无法完成购买，请重试。</string>
+    <string name="billing_restore_found">已恢复有效订阅！广告已去除。</string>
+    <string name="billing_restore_none">此 Google 账号下未找到有效订阅。</string>
 </resources>

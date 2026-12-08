@@ -15,6 +15,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.tom_roush.pdfbox.pdmodel.PDDocument
 import com.tom_roush.pdfbox.pdmodel.PDPage
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -110,6 +111,12 @@ class PdfConverterRuntimeTest {
             assertTrue(localized.getString(R.string.result_pdf_to_img_title, 4, "PNG").contains("PNG"))
             assertTrue(localized.getString(R.string.result_merge_title, 2, 10).contains("10"))
             assertTrue(localized.getString(R.string.result_size_saved_suffix, 42).contains("42%"))
+            assertTrue(localized.getString(R.string.btn_remove_ads).isNotBlank())
+            assertTrue(localized.getString(R.string.btn_ad_free_active).isNotBlank())
+            assertTrue(localized.getString(R.string.ad_free_yearly_badge).contains("50%"))
+            assertTrue(localized.getString(R.string.ad_free_price_monthly_fmt, "₩5,000").contains("₩5,000"))
+            assertTrue(localized.getString(R.string.ad_free_price_yearly_fmt, "₩30,000").contains("₩30,000"))
+            assertTrue(localized.getString(R.string.billing_not_ready).isNotBlank())
         }
     }
 
@@ -225,5 +232,44 @@ class PdfConverterRuntimeTest {
         val parsed = AllpickCrossPromo.parseLiveApps(sampleJson, "org.allpick.pdfconverter")
         assertEquals(1, parsed.size)
         assertEquals("org.allpick.ocrscanner", parsed[0].packageId)
+    }
+
+    @Test
+    fun adFreeBilling_constantsPersistenceAndRemoveAdsButtonWorkCleanly() {
+        assertEquals("allpick_ad_free", AdFreeBillingManager.PRODUCT_ID_AD_FREE)
+        assertEquals("monthly", AdFreeBillingManager.BASE_PLAN_MONTHLY)
+        assertEquals("yearly", AdFreeBillingManager.BASE_PLAN_YEARLY)
+        assertEquals(30_000L, AdManager.PRE_USE_COOLDOWN_MS)
+        assertEquals(45_000L, AdManager.POST_USE_COOLDOWN_MS)
+        assertEquals(2_200L, AdManager.PRE_USE_WAIT_TIMEOUT_MS)
+
+        val ctx = ApplicationProvider.getApplicationContext<Context>()
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        try {
+            val activity = controller.get()
+            val btnRemoveAds = activity.findViewById<TextView>(R.id.btnRemoveAds)
+            val banner = activity.findViewById<FrameLayout>(R.id.adBannerContainer)
+            assertNotNull(btnRemoveAds)
+            assertEquals(View.VISIBLE, btnRemoveAds.visibility)
+            assertEquals(activity.getString(R.string.btn_remove_ads), btnRemoveAds.text.toString())
+            assertEquals(View.VISIBLE, banner.visibility)
+            assertFalse(AdFreeBillingManager.isAdFree(ctx))
+
+            // Verify persistence in SharedPreferences and immediate UI update
+            AdFreeBillingManager.setAdFree(ctx, true)
+            assertTrue(AdFreeBillingManager.isAdFree(ctx))
+            val prefs = ctx.getSharedPreferences("allpick_billing_prefs", Context.MODE_PRIVATE)
+            assertTrue(prefs.getBoolean("is_ad_free", false))
+            assertEquals(activity.getString(R.string.btn_ad_free_active), btnRemoveAds.text.toString())
+            assertEquals(View.GONE, banner.visibility)
+
+            // Verify AdManager pre-use callback executes immediately in Robolectric/ad-free
+            var proceeded = false
+            AdManager.showBeforeAction(activity) { proceeded = true }
+            assertTrue(proceeded)
+        } finally {
+            AdFreeBillingManager.setAdFree(ctx, false)
+            controller.destroy()
+        }
     }
 }

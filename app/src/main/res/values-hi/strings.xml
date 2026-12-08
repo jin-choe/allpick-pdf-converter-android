@@ -129,4 +129,29 @@
     <string name="cross_promo_title">Allpick के अन्य मुफ़्त ऐप्स</string>
     <string name="cross_promo_subtitle">Google Play से सीधे डाउनलोड करें</string>
     <string name="cross_promo_cta">Google Play से लें →</string>
+
+    <!-- Ad-Free Subscription -->
+    <string name="btn_remove_ads">विज्ञापन हटाएं</string>
+    <string name="btn_ad_free_active">✓ विज्ञापन-मुक्त</string>
+    <string name="ad_free_dialog_title">विज्ञापन हटाएं</string>
+    <string name="ad_free_dialog_subtitle">बिना किसी बैनर और फुल-स्क्रीन विज्ञापन के Allpick PDF कन्वर्टर का आनंद लें।</string>
+    <string name="ad_free_active_badge">✓ विज्ञापन-मुक्त सदस्यता सक्रिय</string>
+    <string name="ad_free_monthly_title">मासिक प्लान</string>
+    <string name="ad_free_monthly_desc">मासिक बिलिंग · Google Play पर कभी भी रद्द करें</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / माह</string>
+    <string name="ad_free_price_monthly_fmt">%1$s / माह</string>
+    <string name="ad_free_yearly_title">वार्षिक प्लान</string>
+    <string name="ad_free_yearly_desc">सर्वोत्तम मूल्य · वार्षिक बिलिंग · कभी भी रद्द करें</string>
+    <string name="ad_free_yearly_badge" formatted="false">50% छूट</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / वर्ष</string>
+    <string name="ad_free_price_yearly_fmt">%1$s / वर्ष</string>
+    <string name="ad_free_btn_restore">खरीदारी बहाल करें</string>
+    <string name="ad_free_btn_close">बंद करें</string>
+    <string name="billing_not_ready">Google Play बिलिंग कनेक्ट हो रही है। कृपया कुछ देर बाद पुनः प्रयास करें।</string>
+    <string name="billing_purchase_success">धन्यवाद! सभी विज्ञापन हटा दिए गए हैं।</string>
+    <string name="billing_already_owned">आपके पास पहले से एक सक्रिय विज्ञापन-मुक्त सदस्यता है।</string>
+    <string name="billing_purchase_canceled">खरीदारी रद्द कर दी गई।</string>
+    <string name="billing_purchase_failed">खरीदारी पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="billing_restore_found">सक्रिय सदस्यता बहाल हो गई! विज्ञापन हटा दिए गए हैं।</string>
+    <string name="billing_restore_none">इस Google खाते पर कोई सक्रिय सदस्यता नहीं मिली।</string>
 </resources>

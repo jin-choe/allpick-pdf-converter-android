@@ -129,4 +129,29 @@
     <string name="cross_promo_title">More Free Apps by Allpick</string>
     <string name="cross_promo_subtitle">Download directly from Google Play</string>
     <string name="cross_promo_cta">Get on Google Play →</string>
+
+    <!-- Ad-Free Subscription -->
+    <string name="btn_remove_ads">Remove Ads</string>
+    <string name="btn_ad_free_active">✓ Ad-Free</string>
+    <string name="ad_free_dialog_title">Remove Ads</string>
+    <string name="ad_free_dialog_subtitle">Enjoy Allpick PDF Converter with zero banner and interstitial ads.</string>
+    <string name="ad_free_active_badge">✓ Ad-Free Subscription Active</string>
+    <string name="ad_free_monthly_title">Monthly Plan</string>
+    <string name="ad_free_monthly_desc">Billed monthly · Cancel anytime on Google Play</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / mo</string>
+    <string name="ad_free_price_monthly_fmt">%1$s / mo</string>
+    <string name="ad_free_yearly_title">Yearly Plan</string>
+    <string name="ad_free_yearly_desc">Best value · Billed yearly · Cancel anytime</string>
+    <string name="ad_free_yearly_badge" formatted="false">50% OFF</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / yr</string>
+    <string name="ad_free_price_yearly_fmt">%1$s / yr</string>
+    <string name="ad_free_btn_restore">Restore Purchases</string>
+    <string name="ad_free_btn_close">Close</string>
+    <string name="billing_not_ready">Google Play Billing is connecting. Please try again in a moment.</string>
+    <string name="billing_purchase_success">Thank you! Ads have been removed.</string>
+    <string name="billing_already_owned">You already have an active Ad-Free subscription.</string>
+    <string name="billing_purchase_canceled">Purchase canceled.</string>
+    <string name="billing_purchase_failed">Unable to complete purchase. Please try again.</string>
+    <string name="billing_restore_found">Active subscription restored! Ads removed.</string>
+    <string name="billing_restore_none">No active subscription found on this Google account.</string>
 </resources>

@@ -25,9 +25,6 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
-import com.google.android.gms.ads.LoadAdError
-import com.google.android.gms.ads.interstitial.InterstitialAd
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback
 import com.google.android.material.button.MaterialButton
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -51,6 +48,7 @@ data class SelectedFileItem(
 class MainActivity : AppCompatActivity() {
 
     private lateinit var btnLanguage: TextView
+    private lateinit var btnRemoveAds: TextView
 
     private lateinit var btnModeImgToPdf: MaterialButton
     private lateinit var btnModePdfToImg: MaterialButton
@@ -101,9 +99,12 @@ class MainActivity : AppCompatActivity() {
     private var isWorking = false
 
     private var bannerAdView: AdView? = null
-    private var interstitialAd: InterstitialAd? = null
-    private var completedConversions = 0
-    private var lastInterstitialShownMs = 0L
+
+    private val billingListener: (Boolean) -> Unit = { isAdFree ->
+        if (!isFinishing && !isDestroyed) {
+            applyAdFreeUi(isAdFree)
+        }
+    }
 
     private val pickImagesLauncher = registerForActivityResult(
         ActivityResultContracts.PickMultipleVisualMedia(40)
@@ -136,7 +137,9 @@ class MainActivity : AppCompatActivity() {
         wireActions()
         switchMode(ConverterMode.IMAGE_TO_PDF, clearList = false)
         renderHistory()
-        initAds()
+        AdFreeBillingManager.initialize(this)
+        AdFreeBillingManager.addListener(billingListener)
+        applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
         AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
         handleIncomingShare(intent)
     }
@@ -149,6 +152,8 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         updateLanguageButton()
+        AdFreeBillingManager.refreshPurchases(this)
+        applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
         bannerAdView?.resume()
     }
 
@@ -158,6 +163,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        AdFreeBillingManager.removeListener(billingListener)
         bannerAdView?.destroy()
         bannerAdView = null
         super.onDestroy()
@@ -165,6 +171,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun bindViews() {
         btnLanguage = findViewById(R.id.btnLanguage)
+        btnRemoveAds = findViewById(R.id.btnRemoveAds)
 
         btnModeImgToPdf = findViewById(R.id.btnModeImgToPdf)
         btnModePdfToImg = findViewById(R.id.btnModePdfToImg)
@@ -231,6 +238,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun wireActions() {
         btnLanguage.setOnClickListener { LocaleHelper.showLanguagePicker(this) }
+        btnRemoveAds.setOnClickListener { AdFreeDialog.show(this) }
 
         btnModeImgToPdf.setOnClickListener { switchMode(ConverterMode.IMAGE_TO_PDF, clearList = true) }
         btnModePdfToImg.setOnClickListener { switchMode(ConverterMode.PDF_TO_IMAGE, clearList = true) }
@@ -473,6 +481,16 @@ class MainActivity : AppCompatActivity() {
 
         isWorking = true
         btnConvert.isEnabled = false
+        AdManager.showBeforeAction(this) {
+            if (isFinishing || isDestroyed) {
+                isWorking = false
+                return@showBeforeAction
+            }
+            executeConversion()
+        }
+    }
+
+    private fun executeConversion() {
         resultContainer.visibility = View.GONE
         progressContainer.visibility = View.VISIBLE
         progressBar.progress = 5
@@ -533,7 +551,7 @@ class MainActivity : AppCompatActivity() {
                     renderHistory()
                 }
 
-                maybeShowPoliteInterstitial()
+                AdManager.showAfterAction(this@MainActivity)
             } catch (e: Throwable) {
                 Toast.makeText(
                     this@MainActivity,
@@ -688,8 +706,32 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun initAds() {
+    internal fun applyAdFreeUi(isAdFree: Boolean) {
+        if (isAdFree) {
+            btnRemoveAds.text = getString(R.string.btn_ad_free_active)
+            btnRemoveAds.setBackgroundResource(R.drawable.bg_ad_free_active_pill)
+            btnRemoveAds.setTextColor(Color.parseColor("#065F46"))
+
+            bannerAdView?.destroy()
+            bannerAdView = null
+            adBannerContainer.removeAllViews()
+            adBannerContainer.visibility = View.GONE
+            AdManager.clearInterstitial()
+        } else {
+            btnRemoveAds.text = getString(R.string.btn_remove_ads)
+            btnRemoveAds.setBackgroundResource(R.drawable.bg_ad_free_pill)
+            btnRemoveAds.setTextColor(Color.parseColor("#C2410C"))
+
+            adBannerContainer.visibility = View.VISIBLE
+            initBannerAdIfNeeded()
+            AdManager.preloadInterstitial(this)
+        }
+    }
+
+    private fun initBannerAdIfNeeded() {
         if (Build.FINGERPRINT.contains("robolectric", ignoreCase = true)) return
+        if (AdFreeBillingManager.isAdFree(this)) return
+        if (bannerAdView != null) return
         try {
             val adView = AdView(this).apply {
                 adUnitId = BuildConfig.ADMOB_BANNER_ID
@@ -700,41 +742,6 @@ class MainActivity : AppCompatActivity() {
             adView.loadAd(AdRequest.Builder().build())
             bannerAdView = adView
         } catch (_: Throwable) {
-        }
-        preloadInterstitial()
-    }
-
-    private fun preloadInterstitial() {
-        if (Build.FINGERPRINT.contains("robolectric", ignoreCase = true)) return
-        try {
-            InterstitialAd.load(
-                this,
-                BuildConfig.ADMOB_INTERSTITIAL_ID,
-                AdRequest.Builder().build(),
-                object : InterstitialAdLoadCallback() {
-                    override fun onAdLoaded(ad: InterstitialAd) {
-                        interstitialAd = ad
-                    }
-                    override fun onAdFailedToLoad(error: LoadAdError) {
-                        interstitialAd = null
-                    }
-                }
-            )
-        } catch (_: Throwable) {
-        }
-    }
-
-    private fun maybeShowPoliteInterstitial() {
-        completedConversions++
-        val now = System.currentTimeMillis()
-        if (completedConversions % 3 == 0 && now - lastInterstitialShownMs >= 90_000L) {
-            val ad = interstitialAd
-            if (ad != null && !isFinishing && !isDestroyed) {
-                lastInterstitialShownMs = now
-                interstitialAd = null
-                ad.show(this)
-                preloadInterstitial()
-            }
         }
     }
 }
