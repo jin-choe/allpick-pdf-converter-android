@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ตัวแปลง PDF</string>
+
+    <!-- Header -->
+    <string name="header_title">Allpick ตัวแปลง PDF</string>
+    <string name="header_badge_offline" formatted="false">ออฟไลน์ 100%</string>
+    <string name="header_subtitle">รูปภาพ↔PDF · รวม · แยก · บีบอัดและหมุน (ไม่อัปโหลดขึ้นเซิร์ฟเวอร์)</string>
+
+    <!-- Language Switcher -->
+    <string name="language_dialog_title">ภาษา</string>
+    <string name="language_button_content_desc">เปลี่ยนภาษา</string>
+    <string name="btn_cancel">ยกเลิก</string>
+
+    <!-- Mode Tabs -->
+    <string name="tab_img_to_pdf">รูป→PDF</string>
+    <string name="tab_pdf_to_img">PDF→รูป</string>
+    <string name="tab_merge">รวม PDF</string>
+    <string name="tab_split">แยก PDF</string>
+    <string name="tab_optimize">บีบอัดและหมุน</string>
+
+    <!-- Mode Titles, Descriptions & Actions -->
+    <string name="mode_title_img_to_pdf">แปลงรูปภาพ → PDF</string>
+    <string name="mode_desc_img_to_pdf">เลือกรูปภาพหลายรูป จัดเรียงลำดับ และบันทึกเป็นไฟล์ PDF เดียวอย่างเรียบร้อย</string>
+    <string name="btn_pick_images">เลือกรูปภาพ (หลายรูป)</string>
+    <string name="btn_convert_img_to_pdf">แปลงเป็น PDF</string>
+
+    <string name="mode_title_pdf_to_img">PDF → รูปภาพ (JPG/PNG)</string>
+    <string name="mode_desc_pdf_to_img">แปลงหน้า PDF ที่เลือกเป็นรูปภาพความละเอียดสูงและบันทึกลงในแกลเลอรี</string>
+    <string name="btn_pick_pdf">เลือกไฟล์ PDF</string>
+    <string name="btn_convert_pdf_to_img">แยกเป็นรูปภาพ</string>
+
+    <string name="mode_title_merge">รวมไฟล์ PDF</string>
+    <string name="mode_desc_merge">รวมไฟล์ PDF หลายไฟล์เป็นไฟล์เดียวตามลำดับที่คุณต้องการโดยไม่ลดคุณภาพ</string>
+    <string name="btn_pick_pdfs_multi">เพิ่มไฟล์ PDF (2 ไฟล์ขึ้นไป)</string>
+    <string name="btn_convert_merge">รวมเป็น PDF เดียว</string>
+
+    <string name="mode_title_split">แยก PDF (แยกเฉพาะหน้า)</string>
+    <string name="mode_desc_split">แยกเฉพาะหน้าหรือช่วงหน้าที่ต้องการ (เช่น 1-3, 5) เป็นไฟล์ PDF ใหม่</string>
+    <string name="btn_convert_split">แยกหน้าที่เลือก</string>
+
+    <string name="mode_title_optimize">บีบอัดและหมุน PDF</string>
+    <string name="mode_desc_optimize">ลดขนาดไฟล์ PDF สำหรับส่งอีเมลหรืออัปโหลด หรือหมุนหน้า 90°/180°/270°</string>
+    <string name="btn_convert_optimize">ใช้การปรับแต่ง</string>
+
+    <!-- File List -->
+    <string name="btn_clear">ล้าง</string>
+    <string name="selected_files_empty">ยังไม่ได้เลือกไฟล์</string>
+    <string name="selected_files_summary">เลือกแล้ว %1$d ไฟล์ (%2$s)</string>
+    <string name="file_pages_suffix">%1$d หน้า</string>
+
+    <!-- Options -->
+    <string name="label_page_size_option">ตัวเลือกขนาดหน้ากระดาษ</string>
+    <string name="radio_page_a4">พอดีกับ A4</string>
+    <string name="radio_page_original">อัตราส่วนภาพต้นฉบับ</string>
+
+    <string name="label_output_image_format">รูปแบบไฟล์รูปภาพ</string>
+    <string name="radio_format_jpg">JPG (ขนาดเล็กกว่า)</string>
+    <string name="radio_format_png">PNG (ไม่สูญเสียคุณภาพ)</string>
+    <string name="hint_pdf_to_img_range">ช่วงหน้า (เว้นว่างเพื่อเลือกทั้งหมด เช่น 1-3, 5)</string>
+
+    <string name="label_split_range">หน้าที่ต้องการแยก</string>
+    <string name="hint_split_range">เช่น 1-3, 5, 8-10 (เว้นว่างเพื่อแยกเฉพาะหน้า 1)</string>
+
+    <string name="label_compress_level">ระดับการบีบอัด</string>
+    <string name="radio_compress_standard">มาตรฐาน (แนะนำ · สมดุลคุณภาพและขนาด)</string>
+    <string name="radio_compress_strong">สูง (ขนาดเล็กที่สุดสำหรับอีเมลและอัปโหลด)</string>
+    <string name="radio_compress_none">ไม่บีบอัด (หมุนหน้าแบบไม่ลดคุณภาพเท่านั้น)</string>
+    <string name="label_rotate_clockwise">หมุนหน้ากระดาษ (ตามเข็มนาฬิกา)</string>
+
+    <!-- Progress & Result -->
+    <string name="status_processing">กำลังประมวลผล…</string>
+    <string name="status_preparing">กำลังเตรียมงาน…</string>
+    <string name="result_title_default">แปลงไฟล์เสร็จสิ้น!</string>
+    <string name="btn_open_file">เปิดไฟล์</string>
+    <string name="btn_share">แชร์</string>
+
+    <!-- History & Footer -->
+    <string name="section_recent_history">ประวัติการแปลงล่าสุด</string>
+    <string name="empty_history">ยังไม่มีประวัติการแปลง เลือกไฟล์ด้านบนเพื่อเริ่มต้น</string>
+    <string name="btn_open_short">เปิด</string>
+    <string name="footer_web_tools">เปิดเครื่องมือ PDF บนเว็บของ Allpick (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">🔒 ประมวลผลบนอุปกรณ์ 100% · ไม่อัปโหลดขึ้นเซิร์ฟเวอร์  |  นโยบายความเป็นส่วนตัว</string>
+
+    <!-- Toasts & Share -->
+    <string name="toast_select_file_first">กรุณาเลือกไฟล์ที่ต้องการแปลงก่อน</string>
+    <string name="toast_merge_need_two">กรุณาเลือกไฟล์ PDF อย่างน้อย 2 ไฟล์เพื่อรวม</string>
+    <string name="toast_conversion_error">เกิดข้อผิดพลาดระหว่างการแปลงไฟล์</string>
+    <string name="toast_no_viewer_app">ไม่พบแอปสำหรับเปิดไฟล์นี้</string>
+    <string name="share_chooser_title">แชร์ผลลัพธ์การแปลง</string>
+    <string name="toast_no_share_app">ไม่พบแอปสำหรับแชร์ไฟล์</string>
+
+    <!-- PDF Engine Progress, Errors & Summaries -->
+    <string name="err_select_images">กรุณาเลือกรูปภาพที่ต้องการแปลง</string>
+    <string name="progress_processing_image">กำลังประมวลผลรูปภาพ (%1$d/%2$d)…</string>
+    <string name="err_cannot_read_image">ไม่สามารถอ่านรูปภาพที่ %1$d ได้</string>
+    <string name="progress_saving_pdf">กำลังบันทึก PDF…</string>
+    <string name="progress_done">เสร็จสิ้น!</string>
+    <string name="result_img_to_pdf_title">บันทึก %1$d รูป → PDF เรียบร้อย!</string>
+
+    <string name="err_pdf_no_valid_pages">ไฟล์ PDF นี้ไม่มีหน้าที่ใช้งานได้</string>
+    <string name="err_invalid_page_range">กรุณาตรวจสอบช่วงหน้า (1–%1$d)</string>
+    <string name="progress_rendering_page">กำลังเรนเดอร์หน้า %1$d (%2$d/%3$d)…</string>
+    <string name="result_pdf_to_img_title">บันทึก PDF %1$d หน้า → %2$s เรียบร้อย!</string>
+    <string name="result_pdf_to_img_detail">บันทึกรูปภาพ %1$d รูปลงในแกลเลอรีแล้ว (Pictures/AllpickPDF)</string>
+
+    <string name="err_merge_select_two">กรุณาเลือกไฟล์ PDF อย่างน้อย 2 ไฟล์เพื่อรวม</string>
+    <string name="progress_merging_pdf">กำลังรวม PDF (%1$d/%2$d)…</string>
+    <string name="err_cannot_open_pdf_index">ไม่สามารถเปิดไฟล์ PDF ที่ %1$d ได้</string>
+    <string name="progress_saving_merged_pdf">กำลังบันทึก PDF ที่รวมแล้ว…</string>
+    <string name="result_merge_title">รวม %1$d ไฟล์ PDF เรียบร้อย (ทั้งหมด %2$d หน้า)!</string>
+
+    <string name="progress_analyzing_pdf">กำลังวิเคราะห์ PDF…</string>
+    <string name="err_cannot_open_pdf">ไม่สามารถเปิดไฟล์ PDF ได้</string>
+    <string name="err_pdf_empty">ไฟล์ PDF นี้ไม่มีหน้ากระดาษ</string>
+    <string name="err_split_range">กรุณาตรวจสอบหน้าที่ต้องการแยก (1–%1$d)</string>
+    <string name="progress_extracting_page">กำลังแยกหน้า %1$d…</string>
+    <string name="progress_saving_split_pdf">กำลังบันทึก PDF ที่แยกแล้ว…</string>
+    <string name="result_split_title">แยก %1$d หน้าเรียบร้อย!</string>
+
+    <string name="progress_rotating_lossless">กำลังหมุนหน้าแบบไม่ลดคุณภาพ…</string>
+    <string name="progress_compressing_page">กำลังบีบอัดหน้า (%1$d/%2$d)…</string>
+    <string name="progress_saving_compressed_pdf">กำลังบันทึก PDF ที่บีบอัดแล้ว…</string>
+    <string name="result_size_saved_suffix">ลดลง %1$d%%</string>
+    <string name="result_optimize_title">ปรับแต่ง PDF เรียบร้อย (%1$d หน้า)!</string>
+    <string name="err_cannot_read_selected_pdf">ไม่สามารถอ่านไฟล์ PDF ที่เลือกได้</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">แอปฟรีอื่นๆ จาก Allpick</string>
+    <string name="cross_promo_subtitle">ดาวน์โหลดได้โดยตรงจาก Google Play</string>
+    <string name="cross_promo_cta">รับบน Google Play →</string>
+
+    <!-- Ad-Free Subscription -->
+    <string name="btn_remove_ads">ลบโฆษณา</string>
+    <string name="btn_ad_free_active">✓ ไม่มีโฆษณา</string>
+    <string name="ad_free_dialog_title">ลบโฆษณา</string>
+    <string name="ad_free_dialog_subtitle">ใช้งาน Allpick ตัวแปลง PDF อย่างลื่นไหลโดยไม่มีแบนเนอร์และโฆษณาคั่นหน้า</string>
+    <string name="ad_free_active_badge">✓ สมัครสมาชิกแบบไม่มีโฆษณาแล้ว</string>
+    <string name="ad_free_monthly_title">แพ็กเกจรายเดือน</string>
+    <string name="ad_free_monthly_desc">เรียกเก็บรายเดือน · ยกเลิกได้ทุกเมื่อบน Google Play</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / เดือน</string>
+    <string name="ad_free_price_monthly_fmt">%1$s / เดือน</string>
+    <string name="ad_free_yearly_title">แพ็กเกจรายปี</string>
+    <string name="ad_free_yearly_desc">คุ้มค่าที่สุด · เรียกเก็บรายปี · ยกเลิกได้ทุกเมื่อ</string>
+    <string name="ad_free_yearly_badge" formatted="false">ลด 50%</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / ปี</string>
+    <string name="ad_free_price_yearly_fmt">%1$s / ปี</string>
+    <string name="ad_free_btn_restore">กู้คืนการซื้อ</string>
+    <string name="ad_free_btn_close">ปิด</string>
+    <string name="billing_not_ready">กำลังเชื่อมต่อ Google Play Billing กรุณาลองอีกครั้งในสักครู่</string>
+    <string name="billing_purchase_success">ขอบคุณ! ลบโฆษณาทั้งหมดเรียบร้อยแล้ว</string>
+    <string name="billing_already_owned">คุณมีการสมัครสมาชิกแบบไม่มีโฆษณาที่ใช้งานอยู่แล้ว</string>
+    <string name="billing_purchase_canceled">ยกเลิกการซื้อแล้ว</string>
+    <string name="billing_purchase_failed">ไม่สามารถดำเนินการซื้อให้เสร็จสิ้นได้ กรุณาลองอีกครั้ง</string>
+    <string name="billing_restore_found">กู้คืนการสมัครสมาชิกแล้ว! ลบโฆษณาเรียบร้อย</string>
+    <string name="billing_restore_none">ไม่พบการสมัครสมาชิกที่ใช้งานอยู่บนบัญชี Google นี้</string>
+</resources>

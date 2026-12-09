@@ -73,7 +73,7 @@ class PdfConverterRuntimeTest {
     }
 
     @Test
-    fun allFiveLocales_loadCleanlyWithValidFormattedStrings() {
+    fun allTenLocales_loadCleanlyWithValidFormattedStrings() {
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
         val base = ApplicationProvider.getApplicationContext<Context>()
         val expectedAppNames = mapOf(
@@ -81,15 +81,32 @@ class PdfConverterRuntimeTest {
             "ko" to "PDF 변환기",
             "zh" to "PDF 转换器",
             "ja" to "PDF変換",
-            "hi" to "PDF कन्वर्टर"
+            "hi" to "PDF कन्वर्टर",
+            "ru" to "PDF Конвертер",
+            "es" to "Conversor PDF",
+            "pt" to "Conversor PDF",
+            "vi" to "Chuyển đổi PDF",
+            "th" to "ตัวแปลง PDF"
         )
         val expectedButtonLabels = mapOf(
             "en" to "🌐 EN",
             "ko" to "🌐 KO",
             "zh" to "🌐 中文",
             "ja" to "🌐 日本語",
-            "hi" to "🌐 हिन्दी"
+            "hi" to "🌐 हिन्दी",
+            "ru" to "🌐 RU",
+            "es" to "🌐 ES",
+            "pt" to "🌐 PT",
+            "vi" to "🌐 VI",
+            "th" to "🌐 ไทย"
         )
+
+        assertEquals("ru", LocaleHelper.resolveTag("ru-RU"))
+        assertEquals("es", LocaleHelper.resolveTag("es-419"))
+        assertEquals("pt", LocaleHelper.resolveTag("pt-BR"))
+        assertEquals("vi", LocaleHelper.resolveTag("vi-VN"))
+        assertEquals("th", LocaleHelper.resolveTag("th-TH"))
+        assertEquals("en", LocaleHelper.resolveTag("fr-FR"))
 
         expectedAppNames.forEach { (tag, expectedName) ->
             val cfg = Configuration(base.resources.configuration).apply {
@@ -122,7 +139,7 @@ class PdfConverterRuntimeTest {
 
     @Test
     fun mainActivity_launchesCleanlyAcrossAppliedAppLocales() {
-        val tags = listOf("en", "ko", "zh", "ja", "hi")
+        val tags = listOf("en", "ko", "zh", "ja", "hi", "ru", "es", "pt", "vi", "th")
         val hostController = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {
             tags.forEach { tag ->

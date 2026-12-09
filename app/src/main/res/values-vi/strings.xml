@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Chuyển đổi PDF</string>
+
+    <!-- Header -->
+    <string name="header_title">Allpick Chuyển đổi PDF</string>
+    <string name="header_badge_offline" formatted="false">100% Ngoại tuyến</string>
+    <string name="header_subtitle">Ảnh↔PDF · Gộp · Tách · Nén &amp; Xoay (Không tải lên máy chủ)</string>
+
+    <!-- Language Switcher -->
+    <string name="language_dialog_title">Ngôn ngữ</string>
+    <string name="language_button_content_desc">Đổi ngôn ngữ</string>
+    <string name="btn_cancel">Hủy</string>
+
+    <!-- Mode Tabs -->
+    <string name="tab_img_to_pdf">Ảnh→PDF</string>
+    <string name="tab_pdf_to_img">PDF→Ảnh</string>
+    <string name="tab_merge">Gộp PDF</string>
+    <string name="tab_split">Tách PDF</string>
+    <string name="tab_optimize">Nén &amp; Xoay</string>
+
+    <!-- Mode Titles, Descriptions & Actions -->
+    <string name="mode_title_img_to_pdf">Chuyển Ảnh → PDF</string>
+    <string name="mode_desc_img_to_pdf">Chọn nhiều ảnh, sắp xếp thứ tự và lưu thành một tệp PDF gọn gàng.</string>
+    <string name="btn_pick_images">Chọn ảnh (Nhiều ảnh)</string>
+    <string name="btn_convert_img_to_pdf">Chuyển sang PDF</string>
+
+    <string name="mode_title_pdf_to_img">PDF → Ảnh (JPG/PNG)</string>
+    <string name="mode_desc_pdf_to_img">Chuyển các trang PDF đã chọn thành ảnh độ phân giải cao và lưu vào thư viện.</string>
+    <string name="btn_pick_pdf">Chọn tệp PDF</string>
+    <string name="btn_convert_pdf_to_img">Xuất thành ảnh</string>
+
+    <string name="mode_title_merge">Gộp nhiều PDF</string>
+    <string name="mode_desc_merge">Gộp nhiều tệp PDF thành một tệp duy nhất theo thứ tự bạn muốn mà không giảm chất lượng.</string>
+    <string name="btn_pick_pdfs_multi">Thêm PDF (2 tệp trở lên)</string>
+    <string name="btn_convert_merge">Gộp thành một PDF</string>
+
+    <string name="mode_title_split">Tách PDF (Trích xuất trang)</string>
+    <string name="mode_desc_split">Chỉ trích xuất các trang hoặc khoảng trang bạn cần (ví dụ: 1-3, 5) thành PDF mới.</string>
+    <string name="btn_convert_split">Trích xuất trang đã chọn</string>
+
+    <string name="mode_title_optimize">Nén &amp; Xoay PDF</string>
+    <string name="mode_desc_optimize">Giảm dung lượng PDF để gửi email hoặc tải lên, hoặc xoay trang 90°/180°/270°.</string>
+    <string name="btn_convert_optimize">Áp dụng tối ưu</string>
+
+    <!-- File List -->
+    <string name="btn_clear">Xóa</string>
+    <string name="selected_files_empty">Chưa chọn tệp nào</string>
+    <string name="selected_files_summary">Đã chọn %1$d tệp (%2$s)</string>
+    <string name="file_pages_suffix">%1$d trang</string>
+
+    <!-- Options -->
+    <string name="label_page_size_option">Tùy chọn khổ trang</string>
+    <string name="radio_page_a4">Vừa khổ A4</string>
+    <string name="radio_page_original">Tỷ lệ ảnh gốc</string>
+
+    <string name="label_output_image_format">Định dạng ảnh xuất</string>
+    <string name="radio_format_jpg">JPG (Nhẹ hơn)</string>
+    <string name="radio_format_png">PNG (Không mất nét)</string>
+    <string name="hint_pdf_to_img_range">Khoảng trang (để trống cho tất cả, VD: 1-3, 5)</string>
+
+    <string name="label_split_range">Các trang cần trích xuất</string>
+    <string name="hint_split_range">VD: 1-3, 5, 8-10 (để trống nếu chỉ lấy trang 1)</string>
+
+    <string name="label_compress_level">Mức độ nén</string>
+    <string name="radio_compress_standard">Tiêu chuẩn (Khuyên dùng · cân bằng chất lượng &amp; dung lượng)</string>
+    <string name="radio_compress_strong">Mạnh (Dung lượng nhỏ nhất cho email &amp; tải lên)</string>
+    <string name="radio_compress_none">Không nén (Chỉ xoay trang không mất chất lượng)</string>
+    <string name="label_rotate_clockwise">Xoay trang (Theo chiều kim đồng hồ)</string>
+
+    <!-- Progress & Result -->
+    <string name="status_processing">Đang xử lý…</string>
+    <string name="status_preparing">Đang chuẩn bị tác vụ…</string>
+    <string name="result_title_default">Chuyển đổi hoàn tất!</string>
+    <string name="btn_open_file">Mở tệp</string>
+    <string name="btn_share">Chia sẻ</string>
+
+    <!-- History & Footer -->
+    <string name="section_recent_history">Chuyển đổi gần đây</string>
+    <string name="empty_history">Chưa có lịch sử chuyển đổi. Hãy chọn tệp ở trên để bắt đầu.</string>
+    <string name="btn_open_short">Mở</string>
+    <string name="footer_web_tools">Mở công cụ PDF web Allpick (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">🔒 Xử lý 100% trên thiết bị · Không tải lên máy chủ  |  Chính sách bảo mật</string>
+
+    <!-- Toasts & Share -->
+    <string name="toast_select_file_first">Vui lòng chọn tệp cần chuyển đổi trước.</string>
+    <string name="toast_merge_need_two">Chọn ít nhất 2 tệp PDF để gộp.</string>
+    <string name="toast_conversion_error">Đã xảy ra lỗi trong quá trình chuyển đổi.</string>
+    <string name="toast_no_viewer_app">Không tìm thấy ứng dụng để mở tệp này.</string>
+    <string name="share_chooser_title">Chia sẻ kết quả chuyển đổi</string>
+    <string name="toast_no_share_app">Không tìm thấy ứng dụng để chia sẻ tệp.</string>
+
+    <!-- PDF Engine Progress, Errors & Summaries -->
+    <string name="err_select_images">Vui lòng chọn ảnh để chuyển đổi.</string>
+    <string name="progress_processing_image">Đang xử lý ảnh (%1$d/%2$d)…</string>
+    <string name="err_cannot_read_image">Không thể đọc ảnh số %1$d.</string>
+    <string name="progress_saving_pdf">Đang lưu PDF…</string>
+    <string name="progress_done">Hoàn tất!</string>
+    <string name="result_img_to_pdf_title">Đã lưu %1$d ảnh → PDF!</string>
+
+    <string name="err_pdf_no_valid_pages">Tệp PDF này không có trang hợp lệ.</string>
+    <string name="err_invalid_page_range">Vui lòng kiểm tra lại khoảng trang (1–%1$d).</string>
+    <string name="progress_rendering_page">Đang kết xuất trang %1$d (%2$d/%3$d)…</string>
+    <string name="result_pdf_to_img_title">Đã lưu %1$d trang PDF → %2$s!</string>
+    <string name="result_pdf_to_img_detail">Đã lưu %1$d ảnh vào Thư viện (Pictures/AllpickPDF).</string>
+
+    <string name="err_merge_select_two">Vui lòng chọn ít nhất 2 tệp PDF để gộp.</string>
+    <string name="progress_merging_pdf">Đang gộp PDF (%1$d/%2$d)…</string>
+    <string name="err_cannot_open_pdf_index">Không thể mở tệp PDF số %1$d.</string>
+    <string name="progress_saving_merged_pdf">Đang lưu PDF đã gộp…</string>
+    <string name="result_merge_title">Đã gộp %1$d tệp PDF (tổng %2$d trang)!</string>
+
+    <string name="progress_analyzing_pdf">Đang phân tích PDF…</string>
+    <string name="err_cannot_open_pdf">Không thể mở tệp PDF.</string>
+    <string name="err_pdf_empty">Tệp PDF này không có trang nào.</string>
+    <string name="err_split_range">Vui lòng kiểm tra các trang cần trích xuất (1–%1$d).</string>
+    <string name="progress_extracting_page">Đang trích xuất trang %1$d…</string>
+    <string name="progress_saving_split_pdf">Đang lưu PDF đã tách…</string>
+    <string name="result_split_title">Đã trích xuất %1$d trang!</string>
+
+    <string name="progress_rotating_lossless">Đang xoay trang không mất chất lượng…</string>
+    <string name="progress_compressing_page">Đang nén trang (%1$d/%2$d)…</string>
+    <string name="progress_saving_compressed_pdf">Đang lưu PDF đã nén…</string>
+    <string name="result_size_saved_suffix">giảm %1$d%%</string>
+    <string name="result_optimize_title">Đã tối ưu PDF (%1$d trang)!</string>
+    <string name="err_cannot_read_selected_pdf">Không thể đọc tệp PDF đã chọn.</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Thêm ứng dụng miễn phí từ Allpick</string>
+    <string name="cross_promo_subtitle">Tải trực tiếp từ Google Play</string>
+    <string name="cross_promo_cta">Tải trên Google Play →</string>
+
+    <!-- Ad-Free Subscription -->
+    <string name="btn_remove_ads">Gỡ quảng cáo</string>
+    <string name="btn_ad_free_active">✓ Không quảng cáo</string>
+    <string name="ad_free_dialog_title">Gỡ quảng cáo</string>
+    <string name="ad_free_dialog_subtitle">Trải nghiệm Allpick Chuyển đổi PDF mượt mà không có quảng cáo biểu ngữ và toàn màn hình.</string>
+    <string name="ad_free_active_badge">✓ Đang bật gói Không quảng cáo</string>
+    <string name="ad_free_monthly_title">Gói hàng tháng</string>
+    <string name="ad_free_monthly_desc">Thanh toán hàng tháng · Hủy bất cứ lúc nào trên Google Play</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / tháng</string>
+    <string name="ad_free_price_monthly_fmt">%1$s / tháng</string>
+    <string name="ad_free_yearly_title">Gói hàng năm</string>
+    <string name="ad_free_yearly_desc">Tiết kiệm nhất · Thanh toán hàng năm · Hủy bất cứ lúc nào</string>
+    <string name="ad_free_yearly_badge" formatted="false">Giảm 50%</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / năm</string>
+    <string name="ad_free_price_yearly_fmt">%1$s / năm</string>
+    <string name="ad_free_btn_restore">Khôi phục giao dịch</string>
+    <string name="ad_free_btn_close">Đóng</string>
+    <string name="billing_not_ready">Đang kết nối Google Play Billing. Vui lòng thử lại sau giây lát.</string>
+    <string name="billing_purchase_success">Cảm ơn bạn! Tất cả quảng cáo đã được gỡ bỏ.</string>
+    <string name="billing_already_owned">Bạn đã có gói Không quảng cáo đang hoạt động.</string>
+    <string name="billing_purchase_canceled">Đã hủy giao dịch.</string>
+    <string name="billing_purchase_failed">Không thể hoàn tất giao dịch. Vui lòng thử lại.</string>
+    <string name="billing_restore_found">Đã khôi phục gói đăng ký! Quảng cáo đã được gỡ bỏ.</string>
+    <string name="billing_restore_none">Không tìm thấy gói đăng ký đang hoạt động trên tài khoản Google này.</string>
+</resources>

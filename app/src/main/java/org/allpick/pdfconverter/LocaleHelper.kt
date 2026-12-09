@@ -20,7 +20,12 @@ object LocaleHelper {
         AppLanguage(tag = "ko", shortLabel = "KO", nativeName = "한국어"),
         AppLanguage(tag = "zh", shortLabel = "中文", nativeName = "中文 (简体)"),
         AppLanguage(tag = "ja", shortLabel = "日本語", nativeName = "日本語"),
-        AppLanguage(tag = "hi", shortLabel = "हिन्दी", nativeName = "हिन्दी")
+        AppLanguage(tag = "hi", shortLabel = "हिन्दी", nativeName = "हिन्दी"),
+        AppLanguage(tag = "ru", shortLabel = "RU", nativeName = "Русский"),
+        AppLanguage(tag = "es", shortLabel = "ES", nativeName = "Español"),
+        AppLanguage(tag = "pt", shortLabel = "PT", nativeName = "Português"),
+        AppLanguage(tag = "vi", shortLabel = "VI", nativeName = "Tiếng Việt"),
+        AppLanguage(tag = "th", shortLabel = "ไทย", nativeName = "ไทย")
     )
 
     fun resolveTag(rawTag: String?): String {

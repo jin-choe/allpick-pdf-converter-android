@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Conversor PDF</string>
+
+    <!-- Header -->
+    <string name="header_title">Allpick Conversor PDF</string>
+    <string name="header_badge_offline" formatted="false">100% sin conexión</string>
+    <string name="header_subtitle">Imagen↔PDF · Unir · Dividir · Comprimir y rotar (sin subir al servidor)</string>
+
+    <!-- Language Switcher -->
+    <string name="language_dialog_title">Idioma</string>
+    <string name="language_button_content_desc">Cambiar idioma</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <!-- Mode Tabs -->
+    <string name="tab_img_to_pdf">Imagen→PDF</string>
+    <string name="tab_pdf_to_img">PDF→Imagen</string>
+    <string name="tab_merge">Unir PDF</string>
+    <string name="tab_split">Dividir PDF</string>
+    <string name="tab_optimize">Comprimir y rotar</string>
+
+    <!-- Mode Titles, Descriptions & Actions -->
+    <string name="mode_title_img_to_pdf">Conversor de Imagen → PDF</string>
+    <string name="mode_desc_img_to_pdf">Selecciona varias fotos, ordénalas y guárdalas en un solo PDF limpio.</string>
+    <string name="btn_pick_images">Seleccionar fotos (varias)</string>
+    <string name="btn_convert_img_to_pdf">Convertir a PDF</string>
+
+    <string name="mode_title_pdf_to_img">PDF → Imagen (JPG/PNG)</string>
+    <string name="mode_desc_pdf_to_img">Convierte las páginas de PDF seleccionadas en imágenes de alta resolución y guárdalas en tu galería.</string>
+    <string name="btn_pick_pdf">Seleccionar archivo PDF</string>
+    <string name="btn_convert_pdf_to_img">Extraer como imágenes</string>
+
+    <string name="mode_title_merge">Unir archivos PDF</string>
+    <string name="mode_desc_merge">Combina varios archivos PDF en uno solo sin pérdida de calidad y en el orden que prefieras.</string>
+    <string name="btn_pick_pdfs_multi">Añadir PDFs (2 o más)</string>
+    <string name="btn_convert_merge">Unir en un solo PDF</string>
+
+    <string name="mode_title_split">Dividir PDF (Extraer páginas)</string>
+    <string name="mode_desc_split">Extrae solo las páginas o rangos que necesites (ej.: 1-3, 5) en un nuevo PDF.</string>
+    <string name="btn_convert_split">Extraer páginas seleccionadas</string>
+
+    <string name="mode_title_optimize">Comprimir y rotar PDF</string>
+    <string name="mode_desc_optimize">Reduce el tamaño del PDF para correo o envíos, o rota páginas 90°/180°/270°.</string>
+    <string name="btn_convert_optimize">Aplicar optimización</string>
+
+    <!-- File List -->
+    <string name="btn_clear">Limpiar</string>
+    <string name="selected_files_empty">Ningún archivo seleccionado</string>
+    <string name="selected_files_summary">%1$d archivo(s) seleccionado(s) (%2$s)</string>
+    <string name="file_pages_suffix">%1$d páginas</string>
+
+    <!-- Options -->
+    <string name="label_page_size_option">Opción de tamaño de página</string>
+    <string name="radio_page_a4">Ajustar a A4</string>
+    <string name="radio_page_original">Proporción original</string>
+
+    <string name="label_output_image_format">Formato de imagen de salida</string>
+    <string name="radio_format_jpg">JPG (más ligero)</string>
+    <string name="radio_format_png">PNG (sin pérdida)</string>
+    <string name="hint_pdf_to_img_range">Rango de páginas (vacío para todas, ej.: 1-3, 5)</string>
+
+    <string name="label_split_range">Páginas a extraer</string>
+    <string name="hint_split_range">Ej.: 1-3, 5, 8-10 (vacío para solo la página 1)</string>
+
+    <string name="label_compress_level">Nivel de compresión</string>
+    <string name="radio_compress_standard">Estándar (Recomendado · equilibrio entre calidad y tamaño)</string>
+    <string name="radio_compress_strong">Fuerte (tamaño mínimo para correo y envíos)</string>
+    <string name="radio_compress_none">Sin compresión (solo rotación sin pérdida)</string>
+    <string name="label_rotate_clockwise">Rotación de páginas (sentido horario)</string>
+
+    <!-- Progress & Result -->
+    <string name="status_processing">Procesando…</string>
+    <string name="status_preparing">Preparando tarea…</string>
+    <string name="result_title_default">¡Conversión completada!</string>
+    <string name="btn_open_file">Abrir archivo</string>
+    <string name="btn_share">Compartir</string>
+
+    <!-- History & Footer -->
+    <string name="section_recent_history">Conversiones recientes</string>
+    <string name="empty_history">Aún no hay historial de conversiones. Selecciona archivos arriba para empezar.</string>
+    <string name="btn_open_short">Abrir</string>
+    <string name="footer_web_tools">Abrir herramientas PDF web de Allpick (tools.allpick.org)</string>
+    <string name="footer_privacy" formatted="false">🔒 100% procesamiento en el dispositivo · Sin subida al servidor  |  Política de privacidad</string>
+
+    <!-- Toasts & Share -->
+    <string name="toast_select_file_first">Selecciona primero los archivos que deseas convertir.</string>
+    <string name="toast_merge_need_two">Selecciona al menos 2 archivos PDF para unir.</string>
+    <string name="toast_conversion_error">Se produjo un error durante la conversión.</string>
+    <string name="toast_no_viewer_app">No se encontró ninguna aplicación para abrir este archivo.</string>
+    <string name="share_chooser_title">Compartir resultado de la conversión</string>
+    <string name="toast_no_share_app">No se encontró ninguna aplicación para compartir archivos.</string>
+
+    <!-- PDF Engine Progress, Errors & Summaries -->
+    <string name="err_select_images">Selecciona las imágenes que deseas convertir.</string>
+    <string name="progress_processing_image">Procesando imagen (%1$d/%2$d)…</string>
+    <string name="err_cannot_read_image">No se puede leer la imagen n.º %1$d.</string>
+    <string name="progress_saving_pdf">Guardando PDF…</string>
+    <string name="progress_done">¡Listo!</string>
+    <string name="result_img_to_pdf_title">¡%1$d imagen(es) → PDF guardado!</string>
+
+    <string name="err_pdf_no_valid_pages">Este PDF no tiene páginas válidas.</string>
+    <string name="err_invalid_page_range">Revisa el rango de páginas (1–%1$d).</string>
+    <string name="progress_rendering_page">Renderizando página %1$d (%2$d/%3$d)…</string>
+    <string name="result_pdf_to_img_title">¡%1$d página(s) PDF → %2$s guardado!</string>
+    <string name="result_pdf_to_img_detail">Se guardaron %1$d imagen(es) en la galería (Pictures/AllpickPDF).</string>
+
+    <string name="err_merge_select_two">Selecciona al menos 2 archivos PDF para unir.</string>
+    <string name="progress_merging_pdf">Uniendo PDF (%1$d/%2$d)…</string>
+    <string name="err_cannot_open_pdf_index">No se puede abrir el archivo PDF n.º %1$d.</string>
+    <string name="progress_saving_merged_pdf">Guardando PDF unido…</string>
+    <string name="result_merge_title">¡Se unieron %1$d PDFs (%2$d páginas en total)!</string>
+
+    <string name="progress_analyzing_pdf">Analizando PDF…</string>
+    <string name="err_cannot_open_pdf">No se puede abrir el archivo PDF.</string>
+    <string name="err_pdf_empty">Este PDF no tiene páginas.</string>
+    <string name="err_split_range">Revisa las páginas a extraer (1–%1$d).</string>
+    <string name="progress_extracting_page">Extrayendo página %1$d…</string>
+    <string name="progress_saving_split_pdf">Guardando PDF dividido…</string>
+    <string name="result_split_title">¡Se extrajeron %1$d página(s)!</string>
+
+    <string name="progress_rotating_lossless">Aplicando rotación sin pérdida…</string>
+    <string name="progress_compressing_page">Comprimiendo página (%1$d/%2$d)…</string>
+    <string name="progress_saving_compressed_pdf">Guardando PDF comprimido…</string>
+    <string name="result_size_saved_suffix">%1$d%% reducido</string>
+    <string name="result_optimize_title">¡PDF optimizado (%1$d páginas)!</string>
+    <string name="err_cannot_read_selected_pdf">No se puede leer el archivo PDF seleccionado.</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Más apps gratuitas de Allpick</string>
+    <string name="cross_promo_subtitle">Descárgalas directamente desde Google Play</string>
+    <string name="cross_promo_cta">Ver en Google Play →</string>
+
+    <!-- Ad-Free Subscription -->
+    <string name="btn_remove_ads">Quitar anuncios</string>
+    <string name="btn_ad_free_active">✓ Sin anuncios</string>
+    <string name="ad_free_dialog_title">Quitar anuncios</string>
+    <string name="ad_free_dialog_subtitle">Disfruta de Allpick Conversor PDF sin banners ni anuncios intersticiales.</string>
+    <string name="ad_free_active_badge">✓ Suscripción sin anuncios activa</string>
+    <string name="ad_free_monthly_title">Plan mensual</string>
+    <string name="ad_free_monthly_desc">Facturación mensual · Cancela cuando quieras en Google Play</string>
+    <string name="ad_free_price_monthly_fallback">₩5,000 / mes</string>
+    <string name="ad_free_price_monthly_fmt">%1$s / mes</string>
+    <string name="ad_free_yearly_title">Plan anual</string>
+    <string name="ad_free_yearly_desc">Mejor valor · Facturación anual · Cancela cuando quieras</string>
+    <string name="ad_free_yearly_badge" formatted="false">50% DTO.</string>
+    <string name="ad_free_price_yearly_fallback">₩30,000 / año</string>
+    <string name="ad_free_price_yearly_fmt">%1$s / año</string>
+    <string name="ad_free_btn_restore">Restaurar compras</string>
+    <string name="ad_free_btn_close">Cerrar</string>
+    <string name="billing_not_ready">Conectando con Google Play Billing. Inténtalo de nuevo en unos instantes.</string>
+    <string name="billing_purchase_success">¡Gracias! Se han eliminado los anuncios.</string>
+    <string name="billing_already_owned">Ya tienes una suscripción sin anuncios activa.</string>
+    <string name="billing_purchase_canceled">Compra cancelada.</string>
+    <string name="billing_purchase_failed">No se pudo completar la compra. Inténtalo de nuevo.</string>
+    <string name="billing_restore_found">¡Suscripción activa restaurada! Anuncios eliminados.</string>
+    <string name="billing_restore_none">No se encontró ninguna suscripción activa en esta cuenta de Google.</string>
+</resources>
