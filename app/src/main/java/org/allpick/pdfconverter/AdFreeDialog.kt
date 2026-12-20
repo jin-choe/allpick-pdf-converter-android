@@ -71,8 +71,10 @@ object AdFreeDialog {
             description = activity.getString(R.string.ad_free_monthly_desc),
             badgeText = null,
             highlighted = false,
+            enabled = !isAdFree,
             dp = dp
         ) {
+            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
             AdFreeBillingManager.launchSubscription(
                 activity = activity,
                 basePlanId = AdFreeBillingManager.BASE_PLAN_MONTHLY
@@ -89,8 +91,10 @@ object AdFreeDialog {
             description = activity.getString(R.string.ad_free_yearly_desc),
             badgeText = activity.getString(R.string.ad_free_yearly_badge),
             highlighted = true,
+            enabled = !isAdFree,
             dp = dp
         ) {
+            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
             AdFreeBillingManager.launchSubscription(
                 activity = activity,
                 basePlanId = AdFreeBillingManager.BASE_PLAN_YEARLY
@@ -121,7 +125,7 @@ object AdFreeDialog {
             .create()
 
         val purchaseListener: (Boolean) -> Unit = { nowAdFree ->
-            if (nowAdFree && dialog.isShowing) {
+            if (nowAdFree && !isAdFree && dialog.isShowing) {
                 dialog.dismiss()
             }
         }
@@ -140,13 +144,16 @@ object AdFreeDialog {
         description: String,
         badgeText: String?,
         highlighted: Boolean,
+        enabled: Boolean,
         dp: (Int) -> Int,
         onClick: () -> Unit
     ): View {
         val card = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            isClickable = true
-            isFocusable = true
+            isEnabled = enabled
+            isClickable = enabled
+            isFocusable = enabled
+            alpha = if (enabled) 1f else 0.55f
             background = GradientDrawable().apply {
                 setColor(if (highlighted) Color.parseColor("#FFF7ED") else Color.parseColor("#F8FAFC"))
                 cornerRadius = dp(12).toFloat()
@@ -162,7 +169,9 @@ object AdFreeDialog {
             ).apply {
                 topMargin = dp(12)
             }
-            setOnClickListener { onClick() }
+            if (enabled) {
+                setOnClickListener { onClick() }
+            }
         }
 
         val topRow = LinearLayout(activity).apply {

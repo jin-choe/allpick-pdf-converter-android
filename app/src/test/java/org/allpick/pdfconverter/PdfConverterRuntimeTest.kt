@@ -256,8 +256,8 @@ class PdfConverterRuntimeTest {
         assertEquals("allpick_ad_free", AdFreeBillingManager.PRODUCT_ID_AD_FREE)
         assertEquals("monthly", AdFreeBillingManager.BASE_PLAN_MONTHLY)
         assertEquals("yearly", AdFreeBillingManager.BASE_PLAN_YEARLY)
-        assertEquals(30_000L, AdManager.PRE_USE_COOLDOWN_MS)
-        assertEquals(45_000L, AdManager.POST_USE_COOLDOWN_MS)
+        assertEquals(60_000L, AdManager.PRE_USE_COOLDOWN_MS)
+        assertEquals(90_000L, AdManager.POST_USE_COOLDOWN_MS)
         assertEquals(2_200L, AdManager.PRE_USE_WAIT_TIMEOUT_MS)
 
         val ctx = ApplicationProvider.getApplicationContext<Context>()

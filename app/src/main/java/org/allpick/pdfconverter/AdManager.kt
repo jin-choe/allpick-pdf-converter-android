@@ -16,8 +16,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 object AdManager {
 
-    const val PRE_USE_COOLDOWN_MS = 30_000L
-    const val POST_USE_COOLDOWN_MS = 45_000L
+    const val PRE_USE_COOLDOWN_MS = 60_000L
+    const val POST_USE_COOLDOWN_MS = 90_000L
     const val PRE_USE_WAIT_TIMEOUT_MS = 2_200L
 
     private val mainHandler = Handler(Looper.getMainLooper())
