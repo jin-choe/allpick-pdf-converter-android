@@ -134,6 +134,13 @@ class PdfConverterRuntimeTest {
             assertTrue(localized.getString(R.string.ad_free_price_monthly_fmt, "₩5,000").contains("₩5,000"))
             assertTrue(localized.getString(R.string.ad_free_price_yearly_fmt, "₩30,000").contains("₩30,000"))
             assertTrue(localized.getString(R.string.billing_not_ready).isNotBlank())
+            assertTrue(localized.getString(R.string.btn_bug_report).isNotBlank())
+            assertTrue(localized.getString(R.string.bug_report_email_subject).isNotBlank())
+            assertTrue(localized.getString(R.string.bug_report_email_body_hint).isNotBlank())
+            assertTrue(
+                localized.getString(R.string.bug_report_no_email_app, AppFeedbackHelper.SUPPORT_EMAIL)
+                    .contains(AppFeedbackHelper.SUPPORT_EMAIL)
+            )
         }
     }
 
@@ -286,6 +293,40 @@ class PdfConverterRuntimeTest {
             assertTrue(proceeded)
         } finally {
             AdFreeBillingManager.setAdFree(ctx, false)
+            controller.destroy()
+        }
+    }
+
+    @Test
+    fun appFeedbackHelper_enforcesReviewCooldownAndBuildsDiagnosticMailIntent() {
+        val controller = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val activity = controller.get()
+        try {
+            AppFeedbackHelper.resetForTest(activity)
+            val tvBug = activity.findViewById<TextView>(R.id.tvBugReportLink)
+            assertNotNull(tvBug)
+            assertEquals(View.VISIBLE, tvBug.visibility)
+
+            val t0 = 1_700_000_000_000L
+            assertFalse("1st success must not nag", AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0))
+            assertTrue("2nd success should be eligible", AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + 1_000L))
+            assertFalse(
+                "Must stay suppressed within 30-day cooldown",
+                AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + 10L * 24L * 60L * 60L * 1000L)
+            )
+            assertTrue(
+                "Should re-enable after 30-day cooldown",
+                AppFeedbackHelper.recordSuccessAndMaybePrompt(activity, t0 + AppFeedbackHelper.REVIEW_COOLDOWN_MS + 5_000L)
+            )
+
+            val intent = AppFeedbackHelper.buildBugReportIntent(activity)
+            assertEquals(android.content.Intent.ACTION_SENDTO, intent.action)
+            assertEquals("mailto:", intent.dataString)
+            assertEquals(AppFeedbackHelper.SUPPORT_EMAIL, intent.getStringArrayExtra(android.content.Intent.EXTRA_EMAIL)?.first())
+            assertTrue(intent.getStringExtra(android.content.Intent.EXTRA_SUBJECT).orEmpty().contains(BuildConfig.VERSION_NAME))
+            assertTrue(intent.getStringExtra(android.content.Intent.EXTRA_TEXT).orEmpty().contains(activity.packageName))
+        } finally {
+            AppFeedbackHelper.resetForTest(activity)
             controller.destroy()
         }
     }

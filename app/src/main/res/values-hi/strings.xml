@@ -154,4 +154,10 @@
     <string name="billing_purchase_failed">खरीदारी पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
     <string name="billing_restore_found">सक्रिय सदस्यता बहाल हो गई! विज्ञापन हटा दिए गए हैं।</string>
     <string name="billing_restore_none">इस Google खाते पर कोई सक्रिय सदस्यता नहीं मिली।</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">बग रिपोर्ट / फ़ीडबैक</string>
+    <string name="bug_report_email_subject">बग रिपोर्ट / सुझाव</string>
+    <string name="bug_report_email_body_hint">कृपया नीचे अपनी समस्या या सुझाव लिखें:</string>
+    <string name="bug_report_no_email_app">कोई ईमेल ऐप नहीं मिला। सहायता ईमेल कॉपी किया गया: %1$s</string>
 </resources>

@@ -154,4 +154,10 @@
     <string name="billing_purchase_failed">Não foi possível concluir a compra. Tente novamente.</string>
     <string name="billing_restore_found">Assinatura ativa restaurada! Anúncios removidos.</string>
     <string name="billing_restore_none">Nenhuma assinatura ativa encontrada nesta conta Google.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Relatar erro / Feedback</string>
+    <string name="bug_report_email_subject">Relato de erro / Feedback</string>
+    <string name="bug_report_email_body_hint">Descreva o problema ou sugestão abaixo:</string>
+    <string name="bug_report_no_email_app">Nenhum app de e-mail encontrado. E-mail copiado: %1$s</string>
 </resources>

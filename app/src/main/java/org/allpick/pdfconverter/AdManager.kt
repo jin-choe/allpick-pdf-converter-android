@@ -169,12 +169,13 @@ object AdManager {
         preloadInterstitial(activity)
     }
 
-    fun showAfterAction(activity: Activity) {
+    fun showAfterAction(activity: Activity, onFinished: () -> Unit = {}) {
         if (isRobolectric() ||
             AdFreeBillingManager.isAdFree(activity) ||
             activity.isFinishing ||
             activity.isDestroyed
         ) {
+            onFinished()
             return
         }
 
@@ -182,12 +183,14 @@ object AdManager {
         val elapsedSinceLast = if (lastShownElapsedMs == 0L) Long.MAX_VALUE else (now - lastShownElapsedMs)
         if (elapsedSinceLast < POST_USE_COOLDOWN_MS) {
             preloadInterstitial(activity)
+            onFinished()
             return
         }
 
         val readyAd = interstitialAd
         if (readyAd == null) {
             preloadInterstitial(activity)
+            onFinished()
             return
         }
 
@@ -197,11 +200,13 @@ object AdManager {
             override fun onAdDismissedFullScreenContent() {
                 readyAd.fullScreenContentCallback = null
                 preloadInterstitial(activity)
+                onFinished()
             }
 
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                 readyAd.fullScreenContentCallback = null
                 preloadInterstitial(activity)
+                onFinished()
             }
         }
         try {
@@ -209,6 +214,7 @@ object AdManager {
         } catch (_: Throwable) {
             readyAd.fullScreenContentCallback = null
             preloadInterstitial(activity)
+            onFinished()
         }
     }
 

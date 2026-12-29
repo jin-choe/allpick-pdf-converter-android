@@ -154,4 +154,10 @@
     <string name="billing_purchase_failed">Không thể hoàn tất giao dịch. Vui lòng thử lại.</string>
     <string name="billing_restore_found">Đã khôi phục gói đăng ký! Quảng cáo đã được gỡ bỏ.</string>
     <string name="billing_restore_none">Không tìm thấy gói đăng ký đang hoạt động trên tài khoản Google này.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_subject">Báo lỗi / Góp ý</string>
+    <string name="bug_report_email_body_hint">Vui lòng mô tả sự cố hoặc góp ý bên dưới:</string>
+    <string name="bug_report_no_email_app">Không tìm thấy ứng dụng email. Đã sao chép email: %1$s</string>
 </resources>

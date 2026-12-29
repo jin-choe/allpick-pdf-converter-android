@@ -154,4 +154,10 @@
     <string name="billing_purchase_failed">Не удалось завершить покупку. Повторите попытку.</string>
     <string name="billing_restore_found">Активная подписка восстановлена! Реклама отключена.</string>
     <string name="billing_restore_none">В этом аккаунте Google активных подписок не найдено.</string>
+
+    <!-- In-App Feedback & Bug Report -->
+    <string name="btn_bug_report">Сообщить об ошибке / Отзыв</string>
+    <string name="bug_report_email_subject">Сообщение об ошибке / Отзыв</string>
+    <string name="bug_report_email_body_hint">Пожалуйста, опишите проблему или предложение ниже:</string>
+    <string name="bug_report_no_email_app">Почтовое приложение не найдено. Адрес скопирован: %1$s</string>
 </resources>

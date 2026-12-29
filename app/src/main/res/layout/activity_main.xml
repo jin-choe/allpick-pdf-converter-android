@@ -713,6 +713,23 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tvBugReportLink"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:minHeight="40dp"
+                    android:paddingStart="12dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp"
+                    android:text="@string/btn_bug_report"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
                     android:id="@+id/tvPrivacyLink"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"

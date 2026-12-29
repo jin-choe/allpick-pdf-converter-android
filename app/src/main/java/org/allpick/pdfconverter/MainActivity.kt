@@ -282,6 +282,10 @@ class MainActivity : AppCompatActivity() {
             openExternalUrl("https://tools.allpick.org/pdf-merge-split/")
         }
 
+        findViewById<TextView>(R.id.tvBugReportLink).setOnClickListener {
+            AppFeedbackHelper.openBugReportEmail(this)
+        }
+
         findViewById<TextView>(R.id.tvPrivacyLink).setOnClickListener {
             openExternalUrl("https://allpick.org/allpick-pdf-converter-privacy-policy/")
         }
@@ -551,7 +555,9 @@ class MainActivity : AppCompatActivity() {
                     renderHistory()
                 }
 
-                AdManager.showAfterAction(this@MainActivity)
+                AdManager.showAfterAction(this@MainActivity) {
+                    AppFeedbackHelper.recordSuccessAndMaybePrompt(this@MainActivity)
+                }
             } catch (e: Throwable) {
                 Toast.makeText(
                     this@MainActivity,
