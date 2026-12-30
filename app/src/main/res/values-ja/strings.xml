@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">購入を完了できませんでした。もう一度お試しください。</string>
     <string name="billing_restore_found">サブスクリプションを復元しました！広告が非表示になりました。</string>
     <string name="billing_restore_none">このGoogleアカウントで有効なサブスクリプションが見つかりませんでした。</string>
+    <string name="billing_purchase_pending">お支払いの確認待ちです。承認後に自動で反映されます。</string>
+    <string name="btn_manage_subscription">サブスクリプションを管理</string>
+    <string name="ad_free_auto_renew_note">お支払いは Google Play 経由で行われ、更新の24時間前までいつでも解約できます。</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">不具合報告・お問い合わせ</string>

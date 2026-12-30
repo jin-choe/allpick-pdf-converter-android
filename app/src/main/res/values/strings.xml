@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">Unable to complete purchase. Please try again.</string>
     <string name="billing_restore_found">Active subscription restored! Ads removed.</string>
     <string name="billing_restore_none">No active subscription found on this Google account.</string>
+    <string name="billing_purchase_pending">Your purchase is pending confirmation from Google Play.</string>
+    <string name="btn_manage_subscription">Manage Subscription</string>
+    <string name="ad_free_auto_renew_note">Subscriptions are billed through Google Play and renew automatically unless cancelled at least 24 hours before renewal.</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Report a Bug / Feedback</string>

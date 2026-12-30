@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">无法完成购买，请重试。</string>
     <string name="billing_restore_found">已恢复有效订阅！广告已去除。</string>
     <string name="billing_restore_none">此 Google 账号下未找到有效订阅。</string>
+    <string name="billing_purchase_pending">订单正在等待 Google Play 确认，完成后将自动生效。</string>
+    <string name="btn_manage_subscription">管理订阅</string>
+    <string name="ad_free_auto_renew_note">订阅通过 Google Play 扣款并自动续费，您可随时在续费前 24 小时取消。</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">问题反馈 · 联系我们</string>

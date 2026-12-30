@@ -1,9 +1,14 @@
 package org.allpick.pdfconverter
 
 import android.app.Activity
+import android.content.DialogInterface
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
@@ -12,18 +17,28 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 object AdFreeDialog {
 
-    fun show(activity: Activity) {
-        if (activity.isFinishing || activity.isDestroyed) return
+    private data class PlanCardViews(
+        val card: LinearLayout,
+        val priceView: TextView
+    )
 
-        val appCtx = activity.applicationContext
+    fun show(activity: Activity): AlertDialog? {
+        if (activity.isFinishing || activity.isDestroyed) return null
+
+        val appCtx = activity.applicationContext ?: activity
         val density = activity.resources.displayMetrics.density
         val dp: (Int) -> Int = { v -> (v * density).toInt() }
+        val mainHandler = Handler(Looper.getMainLooper())
 
-        val isAdFree = AdFreeBillingManager.isAdFree(activity)
+        val initiallyAdFree = AdFreeBillingManager.isAdFree(activity)
+        var actionInFlight = false
+        var restoreInFlight = false
+        val unlockActionRunnable = Runnable { actionInFlight = false }
 
         val root = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
@@ -41,68 +56,140 @@ object AdFreeDialog {
         }
         root.addView(tvSubtitle)
 
-        if (isAdFree) {
-            val activeBadge = TextView(activity).apply {
-                text = activity.getString(R.string.ad_free_active_badge)
-                setTextColor(Color.parseColor("#065F46"))
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-                setTypeface(null, Typeface.BOLD)
-                gravity = Gravity.CENTER
-                background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#DCFCE7"))
-                    cornerRadius = dp(10).toFloat()
-                    setStroke(dp(1), Color.parseColor("#86EFAC"))
-                }
-                setPadding(dp(12), dp(10), dp(12), dp(10))
-                layoutParams = LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT
-                ).apply {
-                    topMargin = dp(12)
-                }
+        val activeBadge = TextView(activity).apply {
+            tag = "active_badge"
+            text = activity.getString(R.string.ad_free_active_badge)
+            setTextColor(Color.parseColor("#065F46"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            setTypeface(null, Typeface.BOLD)
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#DCFCE7"))
+                cornerRadius = dp(10).toFloat()
+                setStroke(dp(1), Color.parseColor("#86EFAC"))
             }
-            root.addView(activeBadge)
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = dp(12)
+            }
         }
+        root.addView(activeBadge)
 
-        val monthlyCard = buildPlanCard(
+        val manageBtn = TextView(activity).apply {
+            tag = "btn_manage_subscription"
+            text = activity.getString(R.string.btn_manage_subscription)
+            setTextColor(Color.parseColor("#0F172A"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
+            setTypeface(null, Typeface.BOLD)
+            gravity = Gravity.CENTER
+            isClickable = true
+            isFocusable = true
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#F1F5F9"))
+                cornerRadius = dp(10).toFloat()
+                setStroke(dp(1), Color.parseColor("#94A3B8"))
+            }
+            setPadding(dp(12), dp(10), dp(12), dp(10))
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = dp(8)
+            }
+            setOnClickListener {
+                openManageSubscriptions(activity)
+            }
+        }
+        root.addView(manageBtn)
+
+        val monthlyViews = buildPlanCard(
             activity = activity,
+            cardTag = "card_monthly",
+            priceTag = "price_monthly",
             title = activity.getString(R.string.ad_free_monthly_title),
             price = AdFreeBillingManager.getMonthlyPriceLabel(activity),
             description = activity.getString(R.string.ad_free_monthly_desc),
             badgeText = null,
             highlighted = false,
-            enabled = !isAdFree,
             dp = dp
         ) {
-            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
+            if (AdFreeBillingManager.isAdFree(activity) || actionInFlight) return@buildPlanCard
+            actionInFlight = true
+            mainHandler.removeCallbacks(unlockActionRunnable)
+            mainHandler.postDelayed(unlockActionRunnable, 1_500L)
             AdFreeBillingManager.launchSubscription(
                 activity = activity,
                 basePlanId = AdFreeBillingManager.BASE_PLAN_MONTHLY
             ) { msg ->
-                Toast.makeText(appCtx, msg, Toast.LENGTH_SHORT).show()
+                mainHandler.removeCallbacks(unlockActionRunnable)
+                actionInFlight = false
+                if (!activity.isFinishing && !activity.isDestroyed) {
+                    Toast.makeText(appCtx, msg, Toast.LENGTH_SHORT).show()
+                }
             }
         }
-        root.addView(monthlyCard)
+        root.addView(monthlyViews.card)
 
-        val yearlyCard = buildPlanCard(
+        val yearlyViews = buildPlanCard(
             activity = activity,
+            cardTag = "card_yearly",
+            priceTag = "price_yearly",
             title = activity.getString(R.string.ad_free_yearly_title),
             price = AdFreeBillingManager.getYearlyPriceLabel(activity),
             description = activity.getString(R.string.ad_free_yearly_desc),
             badgeText = activity.getString(R.string.ad_free_yearly_badge),
             highlighted = true,
-            enabled = !isAdFree,
             dp = dp
         ) {
-            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
+            if (AdFreeBillingManager.isAdFree(activity) || actionInFlight) return@buildPlanCard
+            actionInFlight = true
+            mainHandler.removeCallbacks(unlockActionRunnable)
+            mainHandler.postDelayed(unlockActionRunnable, 1_500L)
             AdFreeBillingManager.launchSubscription(
                 activity = activity,
                 basePlanId = AdFreeBillingManager.BASE_PLAN_YEARLY
             ) { msg ->
-                Toast.makeText(appCtx, msg, Toast.LENGTH_SHORT).show()
+                mainHandler.removeCallbacks(unlockActionRunnable)
+                actionInFlight = false
+                if (!activity.isFinishing && !activity.isDestroyed) {
+                    Toast.makeText(appCtx, msg, Toast.LENGTH_SHORT).show()
+                }
             }
         }
-        root.addView(yearlyCard)
+        root.addView(yearlyViews.card)
+
+        val noteView = TextView(activity).apply {
+            tag = "auto_renew_note"
+            text = activity.getString(R.string.ad_free_auto_renew_note)
+            setTextColor(Color.parseColor("#64748B"))
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
+            setLineSpacing(dp(2).toFloat(), 1f)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ).apply {
+                topMargin = dp(12)
+            }
+        }
+        root.addView(noteView)
+
+        fun applySubscribedUi(subscribed: Boolean) {
+            activeBadge.visibility = if (subscribed) View.VISIBLE else View.GONE
+            manageBtn.visibility = if (subscribed) View.VISIBLE else View.GONE
+            val canSubscribe = !subscribed
+            monthlyViews.card.isEnabled = canSubscribe
+            monthlyViews.card.isClickable = canSubscribe
+            monthlyViews.card.isFocusable = canSubscribe
+            monthlyViews.card.alpha = if (canSubscribe) 1f else 0.55f
+            yearlyViews.card.isEnabled = canSubscribe
+            yearlyViews.card.isClickable = canSubscribe
+            yearlyViews.card.isFocusable = canSubscribe
+            yearlyViews.card.alpha = if (canSubscribe) 1f else 0.55f
+        }
+        applySubscribedUi(initiallyAdFree)
 
         val scrollView = ScrollView(activity).apply {
             addView(root)
@@ -111,49 +198,87 @@ object AdFreeDialog {
         val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.ad_free_dialog_title)
             .setView(scrollView)
-            .setNeutralButton(R.string.ad_free_btn_restore) { _, _ ->
-                AdFreeBillingManager.refreshPurchases(activity) { active ->
+            .setNeutralButton(R.string.ad_free_btn_restore, null)
+            .setNegativeButton(R.string.ad_free_btn_close, null)
+            .create()
+
+        val purchaseListener: (Boolean) -> Unit = { nowAdFree ->
+            if (!activity.isFinishing && !activity.isDestroyed) {
+                actionInFlight = false
+                applySubscribedUi(nowAdFree)
+                if (nowAdFree && !initiallyAdFree && dialog.isShowing) {
+                    dialog.dismiss()
+                }
+            }
+        }
+
+        val priceListener: () -> Unit = {
+            if (!activity.isFinishing && !activity.isDestroyed) {
+                monthlyViews.priceView.text = AdFreeBillingManager.getMonthlyPriceLabel(activity)
+                yearlyViews.priceView.text = AdFreeBillingManager.getYearlyPriceLabel(activity)
+            }
+        }
+
+        AdFreeBillingManager.addListener(purchaseListener)
+        AdFreeBillingManager.addPriceListener(priceListener)
+        dialog.setOnDismissListener {
+            mainHandler.removeCallbacks(unlockActionRunnable)
+            AdFreeBillingManager.removeListener(purchaseListener)
+            AdFreeBillingManager.removePriceListener(priceListener)
+        }
+
+        AdFreeBillingManager.refreshPurchases(activity)
+        dialog.show()
+
+        val restoreBtn = dialog.getButton(DialogInterface.BUTTON_NEUTRAL)
+        restoreBtn?.setOnClickListener {
+            if (restoreInFlight) return@setOnClickListener
+            restoreInFlight = true
+            restoreBtn.isEnabled = false
+            AdFreeBillingManager.refreshPurchases(activity) { active ->
+                restoreInFlight = false
+                if (!activity.isFinishing && !activity.isDestroyed) {
+                    restoreBtn.isEnabled = true
                     val msgRes = if (active) {
                         R.string.billing_restore_found
                     } else {
                         R.string.billing_restore_none
                     }
                     Toast.makeText(appCtx, appCtx.getString(msgRes), Toast.LENGTH_SHORT).show()
+                    if (active && dialog.isShowing) {
+                        dialog.dismiss()
+                    }
                 }
             }
-            .setNegativeButton(R.string.ad_free_btn_close, null)
-            .create()
-
-        val purchaseListener: (Boolean) -> Unit = { nowAdFree ->
-            if (nowAdFree && !isAdFree && dialog.isShowing) {
-                dialog.dismiss()
-            }
-        }
-        AdFreeBillingManager.addListener(purchaseListener)
-        dialog.setOnDismissListener {
-            AdFreeBillingManager.removeListener(purchaseListener)
         }
 
-        dialog.show()
+        return dialog
+    }
+
+    private fun openManageSubscriptions(activity: Activity) {
+        try {
+            val url = "https://play.google.com/store/account/subscriptions" +
+                "?sku=${AdFreeBillingManager.PRODUCT_ID_AD_FREE}&package=${activity.packageName}"
+            activity.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (_: Throwable) {
+        }
     }
 
     private fun buildPlanCard(
         activity: Activity,
+        cardTag: String,
+        priceTag: String,
         title: String,
         price: String,
         description: String,
         badgeText: String?,
         highlighted: Boolean,
-        enabled: Boolean,
         dp: (Int) -> Int,
         onClick: () -> Unit
-    ): View {
+    ): PlanCardViews {
         val card = LinearLayout(activity).apply {
+            tag = cardTag
             orientation = LinearLayout.VERTICAL
-            isEnabled = enabled
-            isClickable = enabled
-            isFocusable = enabled
-            alpha = if (enabled) 1f else 0.55f
             background = GradientDrawable().apply {
                 setColor(if (highlighted) Color.parseColor("#FFF7ED") else Color.parseColor("#F8FAFC"))
                 cornerRadius = dp(12).toFloat()
@@ -169,9 +294,7 @@ object AdFreeDialog {
             ).apply {
                 topMargin = dp(12)
             }
-            if (enabled) {
-                setOnClickListener { onClick() }
-            }
+            setOnClickListener { onClick() }
         }
 
         val topRow = LinearLayout(activity).apply {
@@ -220,6 +343,7 @@ object AdFreeDialog {
         card.addView(topRow)
 
         val priceView = TextView(activity).apply {
+            tag = priceTag
             text = price
             setTextColor(if (highlighted) Color.parseColor("#C2410C") else Color.parseColor("#0F172A"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 17f)
@@ -246,6 +370,6 @@ object AdFreeDialog {
         }
         card.addView(descView)
 
-        return card
+        return PlanCardViews(card = card, priceView = priceView)
     }
 }

@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">Не удалось завершить покупку. Повторите попытку.</string>
     <string name="billing_restore_found">Активная подписка восстановлена! Реклама отключена.</string>
     <string name="billing_restore_none">В этом аккаунте Google активных подписок не найдено.</string>
+    <string name="billing_purchase_pending">Покупка ожидает подтверждения от Google Play.</string>
+    <string name="btn_manage_subscription">Управление подпиской</string>
+    <string name="ad_free_auto_renew_note">Оплата проходит через Google Play; подписка продлевается автоматически, если не отменить её не менее чем за 24 часа до продления.</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Сообщить об ошибке / Отзыв</string>

@@ -21,6 +21,7 @@ import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -91,6 +92,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var tvEmptyHistory: TextView
     private lateinit var historyContainer: LinearLayout
+    private lateinit var crossPromoContainer: LinearLayout
     private lateinit var adBannerContainer: FrameLayout
 
     private var activeMode: ConverterMode = ConverterMode.IMAGE_TO_PDF
@@ -140,7 +142,6 @@ class MainActivity : AppCompatActivity() {
         AdFreeBillingManager.initialize(this)
         AdFreeBillingManager.addListener(billingListener)
         applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
-        AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
         handleIncomingShare(intent)
     }
 
@@ -214,6 +215,7 @@ class MainActivity : AppCompatActivity() {
 
         tvEmptyHistory = findViewById(R.id.tvEmptyHistory)
         historyContainer = findViewById(R.id.historyContainer)
+        crossPromoContainer = findViewById(R.id.crossPromoContainer)
         adBannerContainer = findViewById(R.id.adBannerContainer)
     }
 
@@ -223,10 +225,8 @@ class MainActivity : AppCompatActivity() {
             rootView = findViewById(R.id.rootContainer),
             topView = findViewById(R.id.headerContainer),
             bottomView = adBannerContainer,
-            horizontalViews = listOf(
-                findViewById(R.id.modeTabsScroll),
-                findViewById(R.id.mainScrollView)
-            ),
+            horizontalViews = listOf(findViewById(R.id.modeTabsScroll)),
+            scrollView = findViewById(R.id.mainScrollView),
             lightStatusBars = false,
             lightNavigationBars = true
         )
@@ -722,6 +722,8 @@ class MainActivity : AppCompatActivity() {
             bannerAdView = null
             adBannerContainer.removeAllViews()
             adBannerContainer.visibility = View.GONE
+            crossPromoContainer.removeAllViews()
+            crossPromoContainer.visibility = View.GONE
             AdManager.clearInterstitial()
         } else {
             btnRemoveAds.text = getString(R.string.btn_remove_ads)
@@ -731,7 +733,11 @@ class MainActivity : AppCompatActivity() {
             adBannerContainer.visibility = View.VISIBLE
             initBannerAdIfNeeded()
             AdManager.preloadInterstitial(this)
+            if (crossPromoContainer.childCount == 0) {
+                AllpickCrossPromo.attach(this, crossPromoContainer)
+            }
         }
+        ViewCompat.requestApplyInsets(window.decorView)
     }
 
     private fun initBannerAdIfNeeded() {

@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">Không thể hoàn tất giao dịch. Vui lòng thử lại.</string>
     <string name="billing_restore_found">Đã khôi phục gói đăng ký! Quảng cáo đã được gỡ bỏ.</string>
     <string name="billing_restore_none">Không tìm thấy gói đăng ký đang hoạt động trên tài khoản Google này.</string>
+    <string name="billing_purchase_pending">Giao dịch của bạn đang chờ Google Play xác nhận.</string>
+    <string name="btn_manage_subscription">Quản lý gói đăng ký</string>
+    <string name="ad_free_auto_renew_note">Gói đăng ký được thanh toán qua Google Play và tự động gia hạn trừ khi hủy ít nhất 24 giờ trước ngày gia hạn.</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Báo lỗi / Góp ý</string>

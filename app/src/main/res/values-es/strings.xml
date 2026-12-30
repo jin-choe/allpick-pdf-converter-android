@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">No se pudo completar la compra. Inténtalo de nuevo.</string>
     <string name="billing_restore_found">¡Suscripción activa restaurada! Anuncios eliminados.</string>
     <string name="billing_restore_none">No se encontró ninguna suscripción activa en esta cuenta de Google.</string>
+    <string name="billing_purchase_pending">Tu compra está pendiente de confirmación por Google Play.</string>
+    <string name="btn_manage_subscription">Administrar suscripción</string>
+    <string name="ad_free_auto_renew_note">Las suscripciones se cobran mediante Google Play y se renuevan automáticamente salvo cancelación al menos 24 horas antes de la renovación.</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Reportar error / Comentarios</string>

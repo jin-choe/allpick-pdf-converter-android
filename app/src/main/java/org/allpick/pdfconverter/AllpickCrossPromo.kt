@@ -46,6 +46,11 @@ object AllpickCrossPromo {
 
     fun attach(activity: Activity, container: LinearLayout?) {
         if (container == null) return
+        if (AdFreeBillingManager.isAdFree(activity)) {
+            container.removeAllViews()
+            container.visibility = View.GONE
+            return
+        }
         val currentPkg = activity.packageName
         val prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -123,7 +128,7 @@ object AllpickCrossPromo {
 
     private fun render(activity: Activity, container: LinearLayout, apps: List<AllpickPromoApp>) {
         container.removeAllViews()
-        if (apps.isEmpty()) {
+        if (AdFreeBillingManager.isAdFree(activity) || apps.isEmpty()) {
             container.visibility = View.GONE
             return
         }

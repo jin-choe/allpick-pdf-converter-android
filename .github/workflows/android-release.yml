@@ -72,6 +72,8 @@ jobs:
           gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Verify Built Release APK Manifest & Signature
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
         run: |
           BUILD_TOOLS_DIR=$(find "${ANDROID_HOME}/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)
           echo "Using build-tools: $BUILD_TOOLS_DIR"
@@ -82,6 +84,12 @@ jobs:
           if ! echo "$MANIFEST_DUMP" | grep -q "com.google.android.gms.ads.APPLICATION_ID"; then
             echo "ERROR: AdMob APPLICATION_ID missing from built APK!"
             exit 1
+          fi
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ]; then
+            if echo "$MANIFEST_DUMP" | grep -q "3940256099942544"; then
+              echo "ERROR: Release APK contains Google AdMob test publisher ID (3940256099942544)!"
+              exit 1
+            fi
           fi
 
           "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK"

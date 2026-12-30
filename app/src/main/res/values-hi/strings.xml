@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">खरीदारी पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
     <string name="billing_restore_found">सक्रिय सदस्यता बहाल हो गई! विज्ञापन हटा दिए गए हैं।</string>
     <string name="billing_restore_none">इस Google खाते पर कोई सक्रिय सदस्यता नहीं मिली।</string>
+    <string name="billing_purchase_pending">आपकी खरीदारी Google Play की पुष्टि के लिए लंबित है।</string>
+    <string name="btn_manage_subscription">सदस्यता प्रबंधित करें</string>
+    <string name="ad_free_auto_renew_note">सदस्यता का बिल Google Play के माध्यम से लिया जाता है और नवीनीकरण से 24 घंटे पहले तक कभी भी रद्द किया जा सकता है।</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">बग रिपोर्ट / फ़ीडबैक</string>

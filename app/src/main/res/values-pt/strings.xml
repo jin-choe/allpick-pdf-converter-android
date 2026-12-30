@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">Não foi possível concluir a compra. Tente novamente.</string>
     <string name="billing_restore_found">Assinatura ativa restaurada! Anúncios removidos.</string>
     <string name="billing_restore_none">Nenhuma assinatura ativa encontrada nesta conta Google.</string>
+    <string name="billing_purchase_pending">Sua compra está aguardando confirmação do Google Play.</string>
+    <string name="btn_manage_subscription">Gerenciar assinatura</string>
+    <string name="ad_free_auto_renew_note">As assinaturas são cobradas pelo Google Play e renovadas automaticamente, a menos que canceladas pelo menos 24 horas antes da renovação.</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">Relatar erro / Feedback</string>

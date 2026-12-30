@@ -154,6 +154,9 @@
     <string name="billing_purchase_failed">ไม่สามารถดำเนินการซื้อให้เสร็จสิ้นได้ กรุณาลองอีกครั้ง</string>
     <string name="billing_restore_found">กู้คืนการสมัครสมาชิกแล้ว! ลบโฆษณาเรียบร้อย</string>
     <string name="billing_restore_none">ไม่พบการสมัครสมาชิกที่ใช้งานอยู่บนบัญชี Google นี้</string>
+    <string name="billing_purchase_pending">การซื้อของคุณกำลังรอการยืนยันจาก Google Play</string>
+    <string name="btn_manage_subscription">จัดการการสมัครสมาชิก</string>
+    <string name="ad_free_auto_renew_note">การสมัครสมาชิกจะเรียกเก็บเงินผ่าน Google Play และต่ออายุอัตโนมัติ เว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนครบรอบ</string>
 
     <!-- In-App Feedback & Bug Report -->
     <string name="btn_bug_report">แจ้งปัญหา / ข้อเสนอแนะ</string>
